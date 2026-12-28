@@ -1,0 +1,204 @@
+{
+ "set": "test2",
+ "offers": 46,
+ "sources": 26,
+ "countries": [
+  "GB",
+  "US",
+  "IN",
+  "ZA",
+  "CA",
+  "PH"
+ ],
+ "results": [
+  {
+   "name": "A. Every % hidden. Truth = the APR the lender publishes",
+   "lines": [
+    {
+     "method": "Back of the envelope (perfect reading)",
+     "right": 6,
+     "of": 39,
+     "pct": 15,
+     "ci": [
+      7,
+      30
+     ],
+     "noAnswer": 0,
+     "medianErrorPoints": 3.26
+    },
+    {
+     "method": "Keyword reader",
+     "right": 9,
+     "of": 39,
+     "pct": 23,
+     "ci": [
+      13,
+      38
+     ],
+     "noAnswer": 14,
+     "medianErrorPoints": 27.49
+    },
+    {
+     "method": "Number reader, no money check",
+     "right": 33,
+     "of": 39,
+     "pct": 85,
+     "ci": [
+      70,
+      93
+     ],
+     "noAnswer": 3,
+     "medianErrorPoints": 0.01
+    },
+    {
+     "method": "Asli Rate",
+     "right": 36,
+     "of": 39,
+     "pct": 92,
+     "ci": [
+      80,
+      97
+     ],
+     "noAnswer": 2,
+     "medianErrorPoints": 0.01
+    }
+   ]
+  },
+  {
+   "name": "B. Every % hidden. Truth = APR worked out by hand from the offer's own numbers",
+   "lines": [
+    {
+     "method": "Back of the envelope (perfect reading)",
+     "right": 7,
+     "of": 46,
+     "pct": 15,
+     "ci": [
+      8,
+      28
+     ],
+     "noAnswer": 0,
+     "medianErrorPoints": 3.25
+    },
+    {
+     "method": "Keyword reader",
+     "right": 11,
+     "of": 46,
+     "pct": 24,
+     "ci": [
+      14,
+      38
+     ],
+     "noAnswer": 18,
+     "medianErrorPoints": 8.19
+    },
+    {
+     "method": "Number reader, no money check",
+     "right": 34,
+     "of": 46,
+     "pct": 74,
+     "ci": [
+      60,
+      84
+     ],
+     "noAnswer": 5,
+     "medianErrorPoints": 0
+    },
+    {
+     "method": "Asli Rate",
+     "right": 37,
+     "of": 46,
+     "pct": 80,
+     "ci": [
+      67,
+      89
+     ],
+     "noAnswer": 4,
+     "medianErrorPoints": 0
+    }
+   ]
+  },
+  {
+   "name": "C. Only the APR hidden. Truth = the APR the lender publishes",
+   "lines": [
+    {
+     "method": "Back of the envelope (perfect reading)",
+     "right": 6,
+     "of": 43,
+     "pct": 14,
+     "ci": [
+      7,
+      27
+     ],
+     "noAnswer": 0,
+     "medianErrorPoints": 3.07
+    },
+    {
+     "method": "Keyword reader",
+     "right": 9,
+     "of": 43,
+     "pct": 21,
+     "ci": [
+      11,
+      35
+     ],
+     "noAnswer": 17,
+     "medianErrorPoints": 14.38
+    },
+    {
+     "method": "Number reader, no money check",
+     "right": 33,
+     "of": 43,
+     "pct": 77,
+     "ci": [
+      62,
+      87
+     ],
+     "noAnswer": 4,
+     "medianErrorPoints": 0.02
+    },
+    {
+     "method": "Asli Rate",
+     "right": 36,
+     "of": 43,
+     "pct": 84,
+     "ci": [
+      70,
+      92
+     ],
+     "noAnswer": 3,
+     "medianErrorPoints": 0.01
+    }
+   ]
+  }
+ ],
+ "publishedSupported": {
+  "of": 43,
+  "k": 39
+ },
+ "ranges": {
+  "given": 2,
+  "holdTruth": 2
+ },
+ "byStatus": {
+  "adds up": [
+   18,
+   18
+  ],
+  "does not add up": [
+   4,
+   8
+  ],
+  "single source": [
+   15,
+   16
+  ],
+  "cannot tell": [
+   0,
+   2
+  ],
+  "range": [
+   0,
+   2
+  ]
+ }
+}
