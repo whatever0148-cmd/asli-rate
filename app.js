@@ -99,8 +99,8 @@ const show = (e, t) => { tip.textContent = t; tip.hidden = false; const b = e.cu
 const n = results.length, right = results.filter(x => x[1] === 'r').length, key = results.filter(x => x[2] === 'r').length, keyNone = results.filter(x => x[2] === 'w').length, silent = results.filter(x => x[1] === 'x').length;
 const order = { r: 0, w: 1, x: 2 };
 const dots = (id, list, kind, say) => list.forEach(x => { const i = el('i', { className: kind(x) }); i.onpointerenter = e => show(e, say(x)); i.onpointerleave = hide; $(id).append(i); });
-dots('dots1', [...results].sort((a, b) => order[a[1]] - order[b[1]]), x => x[1], x => `${PLACE[x[6]]} ad. By hand ${pct(x[4])}, Asli Rate ${x[5] == null ? 'gave no single answer' : pct(x[5])}: ${WORD[x[1]]}`);
-dots('dots2', [...results].sort((a, b) => order[a[2]] - order[b[2]]), x => x[2], x => `${PLACE[x[6]]} ad. By hand ${pct(x[4])}: keyword reader ${{ r: 'right', w: 'gave no answer', x: 'wrong, no warning' }[x[2]]}`);
+dots('dots1', [...results].sort((a, b) => order[a[1]] - order[b[1]]), x => x[1], x => `${PLACE[x[6]]} ad. Real rate ${pct(x[4])}, Asli Rate ${x[5] == null ? 'gave no single answer' : pct(x[5])}: ${WORD[x[1]]}`);
+dots('dots2', [...results].sort((a, b) => order[a[2]] - order[b[2]]), x => x[2], x => `${PLACE[x[6]]} ad. Real rate ${pct(x[4])}: keyword reader ${{ r: 'right', w: 'gave no answer', x: 'wrong, no warning' }[x[2]]}`);
 $('ours').textContent = `${right} of ${n} right, ${silent} wrong with no warning`; $('theirs').textContent = `${key} of ${n} right, ${n - key - keyNone} wrong with no warning`;
 
 $('tally').append(...[[`${right} of ${n}`, 'real ads read right, first try'], [`${key} of ${n}`, 'for a keyword reader with the same money maths'], ['111 of 114', 'right when it showed no warning']].map(([a, b]) => el('div', {}, el('b', { textContent: a }), el('span', { textContent: b }))));

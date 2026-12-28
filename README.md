@@ -26,7 +26,7 @@ Lenders publish worked examples, and many countries make them print the APR. Tha
 2. After that, 92 real ads were collected from 45 websites. **Every percent sign was hidden**, so the rate had to come from the money.
 3. The misses were fixed and the reader was frozen again (`8dff0b7`). Then 46 more ads were collected from 26 websites. That is the version in this repo.
 
-| Right, by the APR worked out by hand from each ad | First test, 92 ads | Second test, 46 ads | Both |
+| Right, against the APR worked out separately from each ad's own terms | First test, 92 ads | Second test, 46 ads | Both |
 |---|---|---|---|
 | Back of the envelope: cost ÷ amount ÷ years, given a perfect reading | 1 | 7 | 8 of 138 (6%) |
 | Keyword reader, with the same money maths | 49 | 11 | 60 of 138 (43%) |
@@ -69,7 +69,7 @@ A small model was used instead of a chatbot because it runs on the device, gives
 - Three wrong answers in 138 came with no warning. The worst read "$2,411.09" as each payment when it was the total.
 - Payments are assumed evenly spaced. Real due dates move very high rates a lot.
 - "Adds up" means the offer agrees with itself. It says nothing about whether a lender is licensed.
-- The ads were read through a web page reader that quotes text, and tables were typed as "heading: value". A few copying slips are possible. Terms "by hand" were set by one person with an AI assistant, not by two people separately.
+- The ads were read through a web page reader that quotes text, and tables were typed as "heading: value". A few copying slips are possible. The terms used as the answer key were written down by the AI assistant that collected the ads, and no person has checked them yet.
 - Most test ads are from the UK and US. India has 4, Canada 4, and there are none from Pakistan in the tests.
 - This is a learning tool, not financial advice. Check the rate with the lender and read the agreement.
 

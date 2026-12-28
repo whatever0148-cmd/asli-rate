@@ -6,5 +6,5 @@
 
 Up to four examples were taken from each page, in page order. Kept out: examples already in `dev.jsonl` on another site, price ranges, and examples with no payment or total.
 
-Each line: `src` (page), `c` (country), `text` (the offer), `apr` (what the lender publishes, or null), `g` (the terms worked out by hand: `p` money received, `n` payments, `f` how often, `pay` each payment, `last` a different last payment, or `total` and `days` for a single repayment). `needsPct` marks offers that can't be worked out once percentages are hidden.
+Each line: `src` (page), `c` (country), `text` (the offer), `apr` (what the lender publishes, or null), `g` (the terms read from the ad outside the app, used as the answer key: `p` money received, `n` payments, `f` how often, `pay` each payment, `last` a different last payment, or `total` and `days` for a single repayment). `needsPct` marks offers that can't be worked out once percentages are hidden.
 Table rows from web pages are written as "heading: value | heading: value".
