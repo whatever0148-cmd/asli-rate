@@ -8,6 +8,8 @@ Paste a loan offer. See what it really costs a year, or what the offer isn't tel
 
 **Live page:** https://whatever0148-cmd.github.io/asli-rate/
 
+![Asli Rate reading a loan app offer: the ad says 36%, the real rate is 56.8%](docs/1-check-an-offer.png)
+
 ## Run it
 Needs Node 18 or newer. There's nothing to install.
 ```
