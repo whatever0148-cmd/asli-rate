@@ -34,6 +34,8 @@ Lenders publish worked examples, and many countries make them print the APR. Tha
 
 "Right" means within 0.5 percentage points, or within 2% of the figure for very high rates. That rule was in the first frozen commit. 95% ranges: 82 to 95% on the first test, 67 to 89% on the second.
 
+The keyword reader gave no answer on 28 of its 78 misses and was wrong on 50. Asli Rate was wrong with no warning 3 times.
+
 Against the APR the lender publishes, on the ads whose own numbers support it, the scores are 69 of 77 and 36 of 39.
 
 **What the money check is worth.** It added 3 right answers in 138, which is little. Its real use is the warning: of the 24 answers it flagged or refused, 15 weren't right.

@@ -52,7 +52,7 @@ function render() {
     b.onclick = async () => { try { await navigator.clipboard.writeText(r.ask.join('\n')); b.textContent = 'Copied'; } catch { b.textContent = "Couldn't copy"; } };
     out.append(el('h3', { textContent: 'Ask the lender' }), el('ul', { className: 'ask' }, ...r.ask.map(q => el('li', { textContent: q }))), b);
   }
-  if (r.apr != null && !r.range) out.append(el('p', { className: 'conv', textContent: `Worked out ${way}. The other way gives ${pct(r.convention === 'nominal' ? r.effective : r.nominal)}.` }));
+  if (r.apr != null && !r.range) out.append(el('p', { className: 'conv', textContent: `Worked out ${way}. ${r.convention === 'nominal' ? 'The UK and EU way, which counts interest on interest,' : 'The US way, which does not count interest on interest,'} gives ${pct(r.convention === 'nominal' ? r.effective : r.nominal)}.` }));
   compare();
 }
 
@@ -96,12 +96,12 @@ $('sample').value = 0; put(SAMPLES[0][1]);
 // Proof
 const tip = $('tip'), WORD = { r: 'right', w: 'not right, but it warned or refused', x: 'wrong, no warning' }, PLACE = { GB: 'UK', US: 'US', IE: 'Ireland', IN: 'India', CA: 'Canada', ZA: 'South Africa', PH: 'Philippines' };
 const show = (e, t) => { tip.textContent = t; tip.hidden = false; const b = e.currentTarget.getBoundingClientRect(); tip.style.left = Math.max(8, Math.min(innerWidth - 280, b.left)) + 'px'; tip.style.top = (b.bottom + 90 > innerHeight ? b.top - tip.offsetHeight - 6 : b.bottom + 6) + 'px'; }, hide = () => { tip.hidden = true; };
-const n = results.length, right = results.filter(x => x[1] === 'r').length, key = results.filter(x => x[2]).length, silent = results.filter(x => x[1] === 'x').length;
+const n = results.length, right = results.filter(x => x[1] === 'r').length, key = results.filter(x => x[2] === 'r').length, keyNone = results.filter(x => x[2] === 'w').length, silent = results.filter(x => x[1] === 'x').length;
 const order = { r: 0, w: 1, x: 2 };
 const dots = (id, list, kind, say) => list.forEach(x => { const i = el('i', { className: kind(x) }); i.onpointerenter = e => show(e, say(x)); i.onpointerleave = hide; $(id).append(i); });
 dots('dots1', [...results].sort((a, b) => order[a[1]] - order[b[1]]), x => x[1], x => `${PLACE[x[6]]} ad. By hand ${pct(x[4])}, Asli Rate ${x[5] == null ? 'gave no single answer' : pct(x[5])}: ${WORD[x[1]]}`);
-dots('dots2', [...results].sort((a, b) => b[2] - a[2]), x => (x[2] ? 'r' : 'x'), x => `${PLACE[x[6]]} ad. By hand ${pct(x[4])}: keyword reader ${x[2] ? 'right' : 'wrong or no answer'}`);
-$('ours').textContent = `${right} of ${n} right, ${silent} wrong with no warning`; $('theirs').textContent = `${key} of ${n} right, and it never warns`;
+dots('dots2', [...results].sort((a, b) => order[a[2]] - order[b[2]]), x => x[2], x => `${PLACE[x[6]]} ad. By hand ${pct(x[4])}: keyword reader ${{ r: 'right', w: 'gave no answer', x: 'wrong, no warning' }[x[2]]}`);
+$('ours').textContent = `${right} of ${n} right, ${silent} wrong with no warning`; $('theirs').textContent = `${key} of ${n} right, ${n - key - keyNone} wrong with no warning`;
 
 $('tally').append(...[[`${right} of ${n}`, 'real ads read right, first try'], [`${key} of ${n}`, 'for a keyword reader with the same money maths'], ['111 of 114', 'right when it showed no warning']].map(([a, b]) => el('div', {}, el('b', { textContent: a }), el('span', { textContent: b }))));
 
@@ -110,5 +110,5 @@ const near = (a, b) => Math.abs(a - b) <= Math.max(0.5, 0.02 * b), G = results.f
 const W = 860, L = 190, R = 90, H = 27, X = v => L + (W - L - R) * (Math.log10(v) - Math.log10(4)) / (Math.log10(400) - Math.log10(4)), svg = [];
 for (const v of [5, 10, 20, 50, 100, 200, 400]) svg.push(`<line x1="${X(v)}" x2="${X(v)}" y1="26" y2="${40 + G.length * H}" stroke="#e2e9e5"/><text class="m" x="${X(v)}" y="16" text-anchor="middle">${v}%</text>`);
 G.forEach((x, i) => { const y = 44 + i * H; svg.push(`<g data-i="${i}"><rect x="0" y="${y - H / 2}" width="${W}" height="${H}" fill="transparent"/><text x="0" y="${y + 5}">${PLACE[x[6]]} ad ${i + 1}</text><line x1="${X(x[3])}" x2="${X(x[4])}" y1="${y}" y2="${y}" stroke="#4d6058" stroke-width="2"/><circle cx="${X(x[3])}" cy="${y}" r="5.5" fill="#fff" stroke="#10231c" stroke-width="2.5"/><circle cx="${X(x[4])}" cy="${y}" r="6" fill="#c8371f" stroke="#fff" stroke-width="2"/>${i < 4 ? `<text x="${X(x[4]) + 12}" y="${y + 5}">${pct(x[4])}</text>` : ''}</g>`); });
-$('gaps').innerHTML = `<ul class="legend" style="margin:0 0 12px"><li><svg width="16" height="16" style="width:16px"><circle cx="8" cy="8" r="5.5" fill="#fff" stroke="#10231c" stroke-width="2.5"/></svg>APR in the ad</li><li><svg width="16" height="16" style="width:16px"><circle cx="8" cy="8" r="6" fill="#c8371f"/></svg>APR its own numbers give</li></ul><svg viewBox="0 0 ${W} ${52 + G.length * H}" role="img" aria-label="${G.length} ads: APR in the ad against the APR its numbers give">${svg.join('')}</svg>`;
+$('gaps').innerHTML = `<ul class="legend" style="margin:0 0 12px"><li><svg width="16" height="16" style="width:16px"><circle cx="8" cy="8" r="5.5" fill="#fff" stroke="#10231c" stroke-width="2.5"/></svg>APR in the ad</li><li><svg width="16" height="16" style="width:16px"><circle cx="8" cy="8" r="6" fill="#c8371f"/></svg>APR its own numbers give</li></ul><div class="wide"><svg viewBox="0 0 ${W} ${52 + G.length * H}" role="img" aria-label="${G.length} ads: APR in the ad against the APR its numbers give">${svg.join('')}</svg></div>`;
 $('gaps').querySelectorAll('g').forEach(g => { const x = G[g.dataset.i]; g.onpointerenter = e => show(e, `${PLACE[x[6]]} ad: says ${x[3]}%, its numbers give ${pct(x[4])}`); g.onpointerleave = hide; });

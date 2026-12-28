@@ -29,14 +29,14 @@ select{border:1.5px solid var(--line);border-radius:9px;background:#fff;padding:
 #read{margin-top:22px}
 #read h2,.answer h3{font-size:17px;letter-spacing:0;margin:0 0 6px;font-weight:700}
 #marked{white-space:pre-wrap;overflow-wrap:anywhere;line-height:2.05;margin:0;font-size:16px}
-mark{background:var(--okbg);color:inherit;border:0;border-bottom:2px solid var(--ok);border-radius:4px 4px 0 0;padding:2px 4px;cursor:pointer;font-weight:600}
+mark{background:var(--okbg);color:inherit;border:0;border-bottom:2px solid var(--ok);border-radius:4px 4px 0 0;padding:2px 4px;cursor:pointer;font-weight:600;white-space:nowrap}
 mark small{font-weight:500;font-size:12px;color:var(--soft);margin-left:5px}
 mark.OTHER{background:none;border-bottom:1.5px dotted var(--soft);font-weight:400}
 mark.on{outline:3px solid #2b6cff}
 .hint,.fine{font-size:14px;color:var(--soft);margin:10px 0 0;max-width:72ch}
 #fix{margin-top:10px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
 #fix[hidden],#read[hidden]{display:none}
-.big{font-size:clamp(54px,8.4vw,98px);font-weight:800;letter-spacing:-.05em;line-height:.95;margin:4px 0 2px;color:var(--hot);font-variant-numeric:tabular-nums}
+.big{font-size:clamp(54px,8.4vw,98px);font-weight:800;letter-spacing:-.04em;line-height:.95;margin:4px 0 2px;color:var(--hot);font-variant-numeric:tabular-nums}
 .big.none{color:var(--ink);font-size:clamp(36px,5vw,54px);letter-spacing:-.03em;line-height:1.05}
 .big.rng{font-size:clamp(40px,5.8vw,68px)}
 .lead{margin:0;color:var(--soft)}
@@ -65,19 +65,20 @@ mark.on{outline:3px solid #2b6cff}
 .compare p{margin:12px 0 0;font-size:19px;max-width:60ch}
 .proof,.gap,.limits{margin-top:72px}
 .tally{display:flex;gap:44px;flex-wrap:wrap;margin:6px 0 24px}
-.tally div{max-width:25ch}.tally b{display:block;font-size:46px;letter-spacing:-.03em;line-height:1.05;font-weight:800}
+.tally div{max-width:270px}.tally b{display:block;font-size:46px;letter-spacing:-.03em;line-height:1.05;font-weight:800;white-space:nowrap}
 .tally span{color:var(--soft);font-size:16px}
 .grids{display:grid;grid-template-columns:1fr 1fr;gap:28px}
 figure{margin:0;background:var(--card);border-radius:14px;padding:18px 20px 22px}
 figcaption{margin-bottom:12px}figcaption span{color:var(--soft);display:block}
-.dots{display:grid;grid-template-columns:repeat(auto-fill,18px);gap:4px}
+.dots{display:flex;flex-wrap:wrap;gap:4px}
 .dots i,.legend i{width:18px;height:18px;border-radius:4px;display:block;position:relative}
 i.r{background:var(--ok)}
 i.w{background:none;border:3px solid var(--amber)}
 i.x{background:var(--hot)}i.x::after{content:"";position:absolute;inset:7px 3px;background:#fff;transform:rotate(45deg)}
-.legend{list-style:none;padding:0;display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 0;font-size:15px}.legend li{display:flex;gap:8px;align-items:center}
+.legend{list-style:none;padding:0;display:flex;gap:22px;flex-wrap:wrap;margin:16px 0 0;font-size:15px}.legend i,.legend svg{flex:none}.legend li{display:flex;gap:8px;align-items:center}
 #gaps{background:var(--card);border-radius:14px;padding:18px 20px}
 #gaps svg{width:100%;height:auto;display:block}
+.wide{overflow-x:auto}.wide svg{min-width:640px}
 #gaps text{font:14px "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif;fill:var(--ink)}#gaps text.m{fill:var(--soft)}
 .limits ul{padding-left:20px;max-width:72ch}.limits li{margin:7px 0}
 footer{padding-top:44px;padding-bottom:36px;color:var(--soft);font-size:15px}footer a{color:inherit}
