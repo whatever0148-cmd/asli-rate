@@ -12,7 +12,8 @@ const rows = all.filter(o => !o.skip);
 export const right = (x, truth) => x != null && Math.abs(x - truth) <= Math.max(0.5, 0.02 * truth);
 const gold = o => {
   const g = o.g, conv = NOMINAL_COUNTRIES.has(o.c) ? 'nominal' : 'effective';
-  const flows = g.days ? [{ t: g.days / 365, amount: g.total }] : schedule(g.n, PER_YEAR[g.f], g.pay, g.last);
+  const steps = g.seq?.flatMap(([n, a]) => Array(n).fill(a)); // payments that change part-way
+  const flows = steps ? steps.map((a, k) => ({ t: (k + 1) / PER_YEAR[g.f], amount: a })) : g.days ? [{ t: g.days / 365, amount: g.total }] : schedule(g.n, PER_YEAR[g.f], g.pay, g.last);
   const per = g.days ? 365 / g.days : PER_YEAR[g.f];
   const paid = flows.reduce((s, f) => s + f.amount, 0);
   return { apr: 100 * toConvention(effectiveRate(g.p, flows), per, conv), env: 100 * backOfEnvelope(g.p, paid, flows[flows.length - 1].t), conv };
