@@ -1,0 +1,11 @@
+import test from 'node:test'; import assert from 'node:assert/strict';
+import { effectiveRate, toConvention, levelPayment, schedule, backOfEnvelope } from '../src/apr.mjs';
+const near = (a, b, d) => assert.ok(Math.abs(a - b) < d, `${a} is not near ${b}`);
+test('a one-year loan with one payment costs its interest', () => near(effectiveRate(100, [{ t: 1, amount: 110 }]), 0.10, 1e-9));
+test('US payday rule: $15 on $100 for 14 days is 391%', () => near(100 * toConvention(effectiveRate(100, [{ t: 14 / 365, amount: 115 }]), 365 / 14, 'nominal'), 391.07, 0.01));
+test('US Regulation Z example: $5,000, 36 payments of $166.07, 12.00%', () => near(100 * toConvention(effectiveRate(5000, schedule(36, 12, 166.07)), 12, 'nominal'), 12.0, 0.01));
+test('rate in, payment out, rate back', () => { for (const r of [0.001, 0.01, 0.05, 0.3]) for (const n of [2, 12, 60]) { const e = effectiveRate(1000, schedule(n, 12, levelPayment(1000, r, n))); near(toConvention(e, 12, 'nominal') / 12, r, 1e-7); } });
+test('a balloon payment is paid with the last instalment slot', () => { const f = schedule(3, 12, 10, 500); assert.deepEqual(f.map(x => x.amount), [10, 10, 500]); });
+test('zero interest is zero, and paying back less than was lent has no answer', () => { near(effectiveRate(1200, schedule(12, 12, 100)), 0, 1e-6); assert.equal(effectiveRate(1200, schedule(12, 12, 90)), null); });
+test('bad input gives null, not a crash', () => { assert.equal(effectiveRate(0, []), null); assert.equal(effectiveRate(-5, schedule(3, 12, 10)), null); assert.equal(effectiveRate(100, [{ t: NaN, amount: 5 }]), null); });
+test('flat interest: 10% flat over a year is about 18% real', () => { near(100 * toConvention(effectiveRate(1200, schedule(12, 12, 110)), 12, 'nominal'), 17.97, 0.02); near(backOfEnvelope(1200, 1320, 1), 0.10, 1e-9); });
