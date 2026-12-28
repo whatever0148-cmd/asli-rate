@@ -20,7 +20,7 @@ npm run read -- "Borrow £300 over 3 months, 3 monthly payments of £152.65"
 ```
 
 ## Does it work?
-Lenders publish worked examples, and many countries make them print the APR. That gives a real answer key that nobody on this project wrote.
+Lenders publish worked examples, and many countries make them print the APR. That gives a published rate to check the reader against.
 
 1. The reader was trained only on made-up offers and tuned on 34 real ads. Then it was frozen: commit `7f0e2d0`, which has no test file.
 2. After that, 92 real ads were collected from 45 websites. **Every percent sign was hidden**, so the rate had to come from the money.
