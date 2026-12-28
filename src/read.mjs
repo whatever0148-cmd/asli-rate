@@ -142,7 +142,7 @@ export function toTerms(a, text, amounts = []) {
       const ctx = near(a.FEE ?? a.FEEPCT) + ' ' + (a.FEE && a.FEEPCT ? near(a.FEEPCT) : '');
       const outside = v('TOTAL') != null && v('PAYMENT') != null && close(paid + fee, v('TOTAL'), 0.002, 0.05) && !close(paid, v('TOTAL'), 0.0005, 0.02);
       // The sums decide first: borrowed + interest + fees = what you repay means the fees are already in the payments.
-      const summed = (v('COST') == null && close(t.principal + fee, paid, 0.002, 0.05)) || [...(v('COST') != null ? [v('COST')] : []), ...(v('COST') == null ? amounts : [])].some(c => c > 0 && close(t.principal + c + fee, paid, 0.002, 0.6) && !close(t.principal + c, paid, 0.0005, 0.02));
+      const summed = (v('COST') == null && close(t.principal + fee, paid, 0.002, 0.05)) || [...(v('COST') != null ? [v('COST')] : []), ...(v('COST') == null ? amounts : [])].some(c => c > 0 && close(t.principal + c + fee, paid, v('COST') != null ? 0.002 : 0.0004, 0.6) && !close(t.principal + c, paid, 0.0005, 0.02));
       // A US "finance charge" and "amount financed" already count every fee, by law.
       const inCost = summed || (v('COST') != null && fee <= v('COST') && close(paid - t.principal, v('COST'), 0.01, 0.6) && /finance charge|cost of credit|charge for credit/i.test(near(a.COST)));
       const py = t.perYear ?? 12, financed = yearly != null && n && t.payment != null && t.last == null && close(t.payment, levelPayment(t.principal + fee, yearly / 100 / py, n), 0.004) && !close(t.payment, levelPayment(t.principal, yearly / 100 / py, n), 0.004);
