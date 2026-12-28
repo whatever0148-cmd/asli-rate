@@ -1,0 +1,4 @@
+// npm start. A tiny static server so the page can load its modules.
+import { createServer } from 'node:http'; import { readFile } from 'node:fs/promises'; import { extname, join, normalize } from 'node:path'; import { fileURLToPath } from 'node:url';
+const root = fileURLToPath(new URL('.', import.meta.url)), port = Number(process.env.PORT ?? 8080), T = { '.html': 'text/html', '.js': 'text/javascript', '.mjs': 'text/javascript', '.css': 'text/css', '.svg': 'image/svg+xml', '.json': 'application/json' };
+createServer(async (q, s) => { try { const p = normalize(decodeURIComponent(q.url.split(/[?#]/)[0])); if (p.includes('..')) throw 0; const f = join(root, p === '/' ? 'index.html' : p); const b = await readFile(f); s.writeHead(200, { 'content-type': (T[extname(f)] ?? 'text/plain') + '; charset=utf-8' }); s.end(b); } catch { s.writeHead(404); s.end('Not found'); } }).listen(port, '127.0.0.1', () => console.log(`Asli Rate is at http://localhost:${port}`));

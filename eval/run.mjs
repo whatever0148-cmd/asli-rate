@@ -4,7 +4,7 @@ import { readOffer } from '../src/read.mjs';
 import { regexRead } from './regex-reader.mjs';
 import { effectiveRate, toConvention, schedule, backOfEnvelope, PER_YEAR } from '../src/apr.mjs';
 import { NOMINAL_COUNTRIES, hideApr, hidePercent } from './hide.mjs';
-const set = process.argv.slice(2).find(a => !a.startsWith('-')) ?? 'test', show = process.argv.includes('--show');
+const set = process.argv.slice(2).find(a => !a.startsWith('-')) ?? 'test2', show = process.argv.includes('--show');
 const all = readFileSync(new URL(`../data/${set}.jsonl`, import.meta.url), 'utf8').trim().split('\n').map(l => JSON.parse(l));
 const rows = all.filter(o => !o.skip);
 
