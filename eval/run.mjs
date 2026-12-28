@@ -4,7 +4,7 @@ import { readOffer } from '../src/read.mjs';
 import { regexRead } from './regex-reader.mjs';
 import { effectiveRate, toConvention, schedule, backOfEnvelope, PER_YEAR } from '../src/apr.mjs';
 import { NOMINAL_COUNTRIES, hideApr, hidePercent } from './hide.mjs';
-const set = process.argv.includes('dev') ? 'dev' : 'test', show = process.argv.includes('--show');
+const set = process.argv.slice(2).find(a => !a.startsWith('-')) ?? 'test', show = process.argv.includes('--show');
 const all = readFileSync(new URL(`../data/${set}.jsonl`, import.meta.url), 'utf8').trim().split('\n').map(l => JSON.parse(l));
 const rows = all.filter(o => !o.skip);
 
@@ -47,6 +47,9 @@ table('A. Every % hidden. Truth = the APR the lender publishes', supported, hide
 table('B. Every % hidden. Truth = APR worked out by hand from the offer\'s own numbers', money, hidePercent, o => o.gold.apr);
 table('C. Only the APR hidden. Truth = the APR the lender publishes', rows.filter(o => o.apr != null), hideApr, pub);
 console.log(`\nPublished APRs that their own numbers support: ${supported.length} of ${report.publishedSupported.of}`);
+const inRange = money.map(o => [o, readOffer(hidePercent(o.text), { convention: o.gold.conv })]).filter(([, r]) => r.range);
+report.ranges = { given: inRange.length, holdTruth: inRange.filter(([o, r]) => o.gold.apr >= r.range[0] - 0.5 && o.gold.apr <= r.range[1] + 0.5).length };
+console.log(`Range given instead of one number: ${report.ranges.given}, holding the hand answer: ${report.ranges.holdTruth}`);
 const st = {};
 for (const o of money) { const r = readOffer(hidePercent(o.text), { convention: o.gold.conv }); (st[r.status] ??= [0, 0])[1]++; if (right(r.apr, o.gold.apr) && !r.range) st[r.status][0]++; }
 report.byStatus = st; console.log('\nRight, by what the app says about its own answer:', JSON.stringify(st));
@@ -54,4 +57,4 @@ if (show) for (const o of rows) {
   const r = readOffer(hidePercent(o.text), { convention: o.gold.conv }), ok = right(r.apr, o.gold.apr), sup = o.apr == null || right(o.gold.apr, o.apr);
   if (!ok || !sup) console.log(`${ok ? 'pub ' : 'MISS'} ${o.id} published ${o.apr} by hand ${o.gold.apr.toFixed(2)} got ${r.apr?.toFixed(2)} [${r.status}] ${r.numbers.filter(n => n.role !== 'OTHER').map(n => n.role + '=' + n.value).join(' ')} ${o.needsPct ? '(needs %)' : ''}`);
 }
-if (set === 'test' || process.argv.includes('--save')) writeFileSync(new URL(`./results-${set}.json`, import.meta.url), JSON.stringify(report, null, 1));
+if (process.argv.includes('--save')) writeFileSync(new URL(`./results-${set}.json`, import.meta.url), JSON.stringify(report, null, 1));

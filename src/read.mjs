@@ -6,7 +6,7 @@ import weights from './weights.mjs';
 
 const close = (a, b, rel = 0.004, abs = 0.06) => Math.abs(a - b) <= Math.max(abs, rel * Math.abs(b));
 const sum = a => a.reduce((s, x) => s + x, 0);
-const DEDUCT = /deduct|less a|net |receive|disburs|originat|processing|platform|broker|upfront|up-front|in advance|first payment/i;
+const DEDUCT = /deduct|less a|net |receive|disburs|originat|processing|platform|upfront|up-front|in advance|first payment/i;
 const INSIDE = /includ|added to (?:the|your) (?:loan|balance)|financed fee|lien/i;
 const AT_END = /option[- ]to[- ]purchase|purchase fee|completion fee|title fee/i;
 const SINGLE = /single (?:re)?payment|one (?:re)?payment|in full|pay ?day|lump sum|on day \d|bullet/i;
@@ -39,6 +39,26 @@ function hypotheses(groups, width = 600) {
   return beam;
 }
 
+// Drops money the lender gives (a deposit contribution) and never counts a subtotal and its parts twice.
+function realFees(groups, cost, text) {
+  let f = groups.filter(g => !/contribut|discount|cashback|trade-?in|part[- ]exchange/i.test(text.slice(Math.max(0, g.start - 28), g.start))).map(g => g.value).sort((x, y) => y - x);
+  for (const big of [...f]) {
+    const rest = f.filter(x => x !== big);
+    for (let m = 1; m < 1 << rest.length; m++) {
+      const part = rest.filter((_, i) => m >> i & 1);
+      if (part.length > 1 && close(sum(part), big, 0.001, 0.6)) { f = f.filter(x => !part.includes(x)); break; }
+      if (cost && close(sum(part) + cost, big, 0.001, 0.6)) { f = f.filter(x => x !== big); break; }
+    }
+  }
+  return f;
+}
+
+// "60 monthly payments of £198.09 and 48 monthly payments of £196.94"
+function steps(text) {
+  const out = [...text.matchAll(/\b(\d{1,3})\s+(?:[a-z-]+\s+){0,3}(?:re-?payments?|payments?|instal?lments?|emis?)\s+(?:of|at)\s+(?:£|€|\$|₹|Rs\.?\s?)\s?([\d,]+(?:\.\d+)?)/gi)].map(m => [Number(m[1]), Number(m[2].replace(/,/g, ''))]);
+  return out.length > 1 && out.every(x => x[0] > 0 && x[0] <= 600) && new Set(out.map(x => x[1])).size > 1 ? out : null;
+}
+
 // Turn one labelling into cash flows, and count how many independent facts agree.
 export function toTerms(a, text, amounts = []) {
   const v = r => a[r]?.value, checks = [], t = { assumed: [] };
@@ -50,11 +70,14 @@ export function toTerms(a, text, amounts = []) {
   t.total = v('TOTAL') ?? (v('COST') != null && t.principal != null ? t.principal + v('COST') : undefined);
   t.payment = v('PAYMENT'); t.last = v('LAST');
   t.years = a.TERM?.years;
-  const f0 = a.NPAY?.freq ?? (a.PAYMENT && (freqOf(text.slice(a.PAYMENT.end, a.PAYMENT.end + 14)) ?? freqOf(text.slice(Math.max(0, a.PAYMENT.start - 40), a.PAYMENT.start))));
-  t.freq = f0 ?? (a.PAYMENT || a.NPAY ? (a.TERM?.unit === 'week' ? 'weekly' : 'monthly') : null);
-  if (!f0 && t.freq) t.assumed.push(`payments are ${t.freq}`);
-  const fee = (v('FEE') != null ? v('FEE') + sum((a.FEES ?? []).map(g => g.value)) : undefined) ?? (v('FEEPCT') != null && t.principal ? v('FEEPCT') / 100 * t.principal : undefined);
-  if (v('FEE') != null && v('FEEPCT') != null && t.principal) checks.push(['The fee matches its percentage', close(v('FEE'), v('FEEPCT') / 100 * t.principal, 0.02, 1)]);
+  const f0 = a.NPAY?.freq ?? (a.PAYMENT && (freqOf(text.slice(a.PAYMENT.end, a.PAYMENT.end + 16).split(/[.;|\n,](?!\d)/)[0]) ?? freqOf(text.slice(Math.max(0, a.PAYMENT.start - 40), a.PAYMENT.start).split(/[;|\n]|\.\s/).pop())));
+  const said = text.match(/frequency\W{1,4}([a-z][a-z -]{3,20})/i);
+  const f1 = f0 ?? (said ? freqOf(said[1]) : null);
+  t.freq = f1 ?? (a.PAYMENT || a.NPAY ? (a.TERM?.unit === 'week' ? 'weekly' : 'monthly') : null);
+  if (!f1 && t.freq) t.assumed.push(`payments are ${t.freq}`);
+  const fees = realFees([a.FEE, ...(a.FEES ?? [])].filter(Boolean), v('COST'), text);
+  const fee = (fees.length ? sum(fees) : undefined) ?? (v('FEEPCT') != null && t.principal ? v('FEEPCT') / 100 * t.principal : undefined);
+  if (fee && v('FEE') != null && v('FEEPCT') != null && t.principal) checks.push(['The fee matches its percentage', [fee, v('FEE')].some(x => close(x, v('FEEPCT') / 100 * t.principal, 0.02, 1))]);
   const lump = t.payment == null && (a.NPAY?.value === 1 || (a.NPAY == null && t.years != null && (t.years <= 0.18 || SINGLE.test(text))));
   if (a.FEEPCT?.per100 && t.total == null && t.principal) { t.total = t.principal + fee; t.feeUsed = true; }
   if (lump) {
@@ -81,6 +104,13 @@ export function toTerms(a, text, amounts = []) {
       const n = Math.round(v('TOTAL') / t.payment);
       if (n >= 1 && n <= 4000 && close(n * t.payment, v('TOTAL'))) { t.n = n; t.flows = schedule(n, t.perYear, t.payment); t.guessedN = true; t.assumed.push(`${n} payments, worked out from the total`); }
     }
+  }
+  const st = !lump && steps(text);
+  if (st && t.principal) {
+    t.flows = st.flatMap(([n, x]) => Array(n).fill(x)).map((amount, k) => ({ t: (k + 1) / t.perYear, amount })); t.n = t.flows.length; t.last = undefined; t.stepped = true;
+    const i = checks.findIndex(c => /add up to the total/.test(c[0])), paid = sum(t.flows.map(f => f.amount));
+    if (i >= 0) checks[i] = ['The payments add up to the total', [0, fee ?? 0, v('DEPOSIT') ?? 0].some(x => close(paid + x, v('TOTAL'), 0.012))];
+    const j = checks.findIndex(c => /fits the length/.test(c[0])); if (j >= 0) checks[j] = ['The number of payments fits the length', close(t.n / t.perYear, t.years, 0.05, 0.05)];
   }
   // Rate on its own: work the payment out, but flat and reducing interest give very different answers.
   const yearly = v('RATE') ?? (v('MRATE') != null ? v('MRATE') * 12 : v('DRATE') != null ? v('DRATE') * 365 : undefined);
@@ -115,9 +145,10 @@ export function toTerms(a, text, amounts = []) {
       const summed = (v('COST') == null && close(t.principal + fee, paid, 0.002, 0.05)) || [...(v('COST') != null ? [v('COST')] : []), ...(v('COST') == null ? amounts : [])].some(c => c > 0 && close(t.principal + c + fee, paid, 0.002, 0.6) && !close(t.principal + c, paid, 0.0005, 0.02));
       // A US "finance charge" and "amount financed" already count every fee, by law.
       const inCost = summed || (v('COST') != null && fee <= v('COST') && close(paid - t.principal, v('COST'), 0.01, 0.6) && /finance charge|cost of credit|charge for credit/i.test(near(a.COST)));
+      const py = t.perYear ?? 12, financed = yearly != null && n && t.payment != null && t.last == null && close(t.payment, levelPayment(t.principal + fee, yearly / 100 / py, n), 0.004) && !close(t.payment, levelPayment(t.principal, yearly / 100 / py, n), 0.004);
       if (AT_END.test(ctx)) { if (outside || v('TOTAL') == null) t.flows[t.flows.length - 1].amount += fee; t.feeHow = 'end'; }
-      else if (!outside && (inCost || (INSIDE.test(ctx) && !DEDUCT.test(ctx)))) t.feeHow = 'inside';
-      else { t.inHand -= fee; t.feeHow = outside ? 'extra' : 'deducted'; if (!outside && !DEDUCT.test(ctx)) t.assumed.push('the fee is taken before you get the money'); }
+      else if (!outside && (financed || inCost || (INSIDE.test(ctx) && !DEDUCT.test(ctx)))) t.feeHow = 'inside';
+      else { t.inHand -= fee; t.feeHow = outside ? 'extra' : 'deducted'; if (!outside && !DEDUCT.test(ctx) && fee > 0.002 * t.principal) { t.altInHand = t.principal; t.assumed.push('the offer does not say if the fee is taken from your cash or already in the payments'); } }
       t.fee = fee;
     }
   }
@@ -164,6 +195,8 @@ export function readWithRoles(text, roles, { convention, model = weights } = {})
 
 function finish(text, groups, best, convention) {
   const t = best?.t ?? { checks: [], assumed: [] }, a = best?.a ?? {};
+  const waits = /\bdeferral period|\bdeferred (?:for|period|payment)|payment holiday|no payments? (?:for|until)|buy now,? pay later/i.test(text);
+  if (waits) t.flows = null; // interest may run during the gap and the offer rarely says how
   const currency = groups.find(g => g.type === 'money' && g.currency)?.currency ?? null;
   const conv = convention ?? (NOMINAL.has(currency) ? 'nominal' : 'effective');
   const out = { currency, convention: conv, terms: t, checks: t.checks, assumed: t.assumed, ask: [], stated: a.APR?.value ?? null,
@@ -173,6 +206,7 @@ function finish(text, groups, best, convention) {
     const eff = effectiveRate(t.inHand, t.flows), pct = e => (e == null ? null : 100 * toConvention(e, t.perYear, conv));
     out.apr = pct(eff); out.effective = eff == null ? null : 100 * eff; out.nominal = eff == null ? null : 100 * toConvention(eff, t.perYear, 'nominal');
     if (t.altFlows) out.range = [out.apr, pct(effectiveRate(t.inHand, t.altFlows))].sort((x, y) => x - y);
+    else if (t.altInHand && !t.fromRate) { const other = pct(effectiveRate(t.altInHand, t.flows)); if (other != null && Math.abs(other - out.apr) > Math.max(0.5, 0.02 * out.apr)) out.range = [other, out.apr].sort((x, y) => x - y); }
     out.repaid = sum(t.flows.map(f => f.amount)); out.cost = out.repaid - t.inHand;
     out.years = t.flows[t.flows.length - 1].t;
     if (t.principal) out.envelope = 100 * backOfEnvelope(t.principal, out.repaid, out.years);
@@ -186,12 +220,13 @@ function finish(text, groups, best, convention) {
   }
   if (out.apr == null) {
     out.apr = null;
+    if (waits) out.ask.push('Payments start late here, which I cannot work out yet. What is the APR, and does interest run while I wait?');
     if (!t.principal) out.ask.push('How much money do I actually receive?');
     if (!t.payment && !t.total) out.ask.push('How much is each payment, and what is the total I pay back?');
     if (!t.n && !t.years) out.ask.push('How many payments are there, and how often?');
     if (t.flows && t.inHand && effectiveRate(t.inHand, t.flows) == null) out.ask.push('These numbers pay back less than was borrowed. Is a payment or a fee missing?');
   } else {
-    if (out.range) out.ask.push('Is the interest flat (on the full amount) or reducing (on what I still owe)?');
+    if (t.altFlows) out.ask.push('Is the interest flat (on the full amount) or reducing (on what I still owe)?');
     if (t.fee && t.assumed.some(x => /fee/.test(x))) out.ask.push('Is the fee taken out of the money I receive, or added to my payments?');
     if (t.fee == null && !a.NET) out.ask.push('Are there any fees that are not in this offer?');
   }
