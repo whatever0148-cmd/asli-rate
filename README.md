@@ -6,7 +6,7 @@ Paste a loan offer. See what it really costs a year, or what the offer isn't tel
 
 *Asli* means "real" in Urdu and Hindi. A loan app says 36%, takes a fee out of your money first, and the true rate is 57%. Asli Rate reads the offer, checks that its numbers agree, works out the yearly rate, and says "can't tell" when something important isn't written down. It runs in the browser: no server, no account, no key, and what you paste stays on your phone.
 
-**Live page:** https://whatever0148-cmd.github.io/asli-rate/
+**Try it:** download the code, run `npm start`, and open http://localhost:8080. There's nothing to install besides Node.
 
 ![Asli Rate reading a loan app offer: the ad says 36%, the real rate is 56.8%](docs/1-check-an-offer.png)
 
