@@ -2,13 +2,14 @@
 const WORDS = { one: 1, two: 2, three: 3, four: 4, five: 5, six: 6, seven: 7, eight: 8, nine: 9, ten: 10, eleven: 11, twelve: 12, eighteen: 18, twenty: 20, 'twenty-four': 24, 'thirty-six': 36, thirty: 30, 'forty-eight': 48, sixty: 60 };
 const WORD_RE = Object.keys(WORDS).sort((a, b) => b.length - a.length).join('|');
 const NUM = String.raw`\d{1,3}(?:,\d{2,3})+(?:\.\d+)?|\d+(?:\.\d+)?`;
-const CUR = String.raw`US\$|CA\$|C\$|AU\$|A\$|NZ\$|£|€|\$|₹|₨|\bRs\.?|\bPKR|\bINR|\bUSD|\bGBP|\bEUR|\bAED|\bCAD|\bAUD|\bZAR|\bKES|\bKsh\.?|\bPHP|₱|₦|\bNGN|\bLKR|\bBDT|৳|\bTk\.?|\bSGD|S\$|\bR(?=\s?\d)`;
+const CUR = String.raw`US\$|CA\$|C\$|AU\$|A\$|NZ\$|£|€|\$|₹|₨|\bRs\.?|\bPKR|\bINR|\bUSD|\bGBP|\bEUR|\bAED|\bCAD|\bAUD|\bZAR|\bKES|\bKsh\.?|\bPHP|₱|₦|\bNGN|\bLKR|\bBDT|৳|\bTk\.?|\bSGD|S\$|\bLKR|\bPhp|GH₵|\bGHS|\bUGX|\bTZS|\bP(?=\d{1,3}(?:,\d{3})+)|\bR(?=\s?\d)`;
 const MONTH = 'jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?';
 const DATES = new RegExp(String.raw`\b(?:\d{1,2}(?:st|nd|rd|th)?\s+(?:${MONTH})\.?,?\s+\d{4}|(?:${MONTH})\.?\s+\d{1,2}(?:st|nd|rd|th)?,?\s+\d{4}|\d{1,2}[/.-]\d{1,2}[/.-]\d{2,4}|\d{4}-\d{2}-\d{2})\b`, 'gi');
 // "₱10,000 x 12% / 365 x 91 =" is working, not a set of facts. Only the answer after "=" counts.
-const SUMS = new RegExp(String.raw`(?:${CUR})?\s?(?:${NUM})%?(?:\s*(?:[*×÷/+]|\bx\b)\s*(?:(?:${CUR})\s?)?(?:${NUM})%?)+\s*(?==)`, 'g');
+const CELL = String.raw`(?:(?:${CUR})\s?)?(?:${NUM})\s?(?:%|${CUR}|days?|months?)?|\[hidden\]`;
+const SUMS = new RegExp(String.raw`[(]*(?:${CELL})[)]*(?:\s*(?:[*×÷/+−-]|\bx\b)\s*[(]*(?:${CELL})[)]*)+\s*(?=[=≈])`, 'gi');
 const FREQ = [
-  ['fortnightly', /\b(?:fortnight(?:ly|s)?|bi-?weekly|every (?:two|2|other) weeks?|every 14 days|every 15 days|har (?:15|14) din|har do haft[ae])\b/i],
+  ['fortnightly', /\b(?:fortnight(?:ly|s)?|bi-?weekly|bw|fornightly|every (?:two|2|other) weeks?|every 14 days|every 15 days|har (?:15|14) din|har do haft[ae])\b/i],
   ['fourweekly', /\b(?:every (?:four|4) weeks|four-?weekly|4-?weekly)\b/i],
   ['semimonthly', /\b(?:semi-?monthly|twice (?:a|per) month|1st and (?:the )?15th)\b/i],
   ['weekly', /\b(?:weekly|(?:per|a|each|every|\/)\s*(?:week|wk)|p\/?w|weeks?|hafta?-?war|haft[ae]|proti (?:sopta|shopta|shapta)h[ae]?|soptah[ae]|sathiyakata)\b/i],
@@ -19,14 +20,15 @@ const FREQ = [
 ];
 export const BENCH = String.raw`(?:\d+\s*-?\s*(?:month|m|y|year)s?\s+)?(?:kibor|sofr|libor|euribor|sonia|mclr|eblr|rllr|repo(?: rate)?|prime(?: rate)?|base rate|policy rate)`;
 export const freqOf = s => { for (const [f, re] of FREQ) if (re.test(s)) return f; return null; };
-const CURRENCY = { '£': 'GBP', GBP: 'GBP', '€': 'EUR', EUR: 'EUR', '$': 'USD', 'US$': 'USD', USD: 'USD', 'C$': 'CAD', 'CA$': 'CAD', CAD: 'CAD', 'A$': 'AUD', 'AU$': 'AUD', AUD: 'AUD', 'NZ$': 'NZD', '₹': 'INR', INR: 'INR', Rs: 'INR', '₨': 'PKR', PKR: 'PKR', AED: 'AED', ZAR: 'ZAR', KES: 'KES', Ksh: 'KES', PHP: 'PHP', '₱': 'PHP', '₦': 'NGN', NGN: 'NGN', LKR: 'LKR', BDT: 'BDT', '৳': 'BDT', Tk: 'BDT', SGD: 'SGD', 'S$': 'SGD', R: 'ZAR' };
+const CURRENCY = { '£': 'GBP', GBP: 'GBP', '€': 'EUR', EUR: 'EUR', '$': 'USD', 'US$': 'USD', USD: 'USD', 'C$': 'CAD', 'CA$': 'CAD', CAD: 'CAD', 'A$': 'AUD', 'AU$': 'AUD', AUD: 'AUD', 'NZ$': 'NZD', '₹': 'INR', INR: 'INR', Rs: 'INR', '₨': 'PKR', PKR: 'PKR', AED: 'AED', ZAR: 'ZAR', KES: 'KES', Ksh: 'KES', PHP: 'PHP', '₱': 'PHP', '₦': 'NGN', NGN: 'NGN', LKR: 'LKR', BDT: 'BDT', '৳': 'BDT', Tk: 'BDT', SGD: 'SGD', 'S$': 'SGD', Php: 'PHP', P: 'PHP', 'GH₵': 'GHS', GHS: 'GHS', UGX: 'UGX', TZS: 'TZS', R: 'ZAR' };
 const toNum = s => { const w = WORDS[s.toLowerCase()]; return w ?? Number(s.replace(/,/g, '')); };
 
 export function findMentions(text) {
   // "24.900,00" and "R8 999" are written the English way first, keeping every character's place
-  const eng = text.replace(/\b\d{1,3}(?:\.\d{3})+,\d{2}\b/g, m => m.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))).replace(/\b\d{1,2},\d{1,2}(?=\s?%)/g, m => m.replace(',', '.')).replace(/(?<=\bR\s?|€\s?)\d{1,3}(?: \d{3})+(?!\d)/g, m => m.replace(/ /g, ','));
+  const euro = /(?:€|EUR)\s?\d[\d.]*,\d{2}(?!\d)|\d,\d{2}\s?(?:€|EUR)/.test(text) && !/\d,\d{3}(?!\d)/.test(text);
+  const eng = (euro ? text.replace(/\d[\d.,]*\d/g, m => m.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))) : text).replace(/(?<=\bR\s?)\d{1,3}(?: \d{3})*,\d{2}(?!\d)/g, m => m.replace(',', '.').replace(/ /g, ',')).replace(/\b\d{1,3}(?:\.\d{3})+,\d{2}\b/g, m => m.replace(/[.,]/g, c => (c === '.' ? ',' : '.'))).replace(/\b\d{1,2},\d{1,2}(?=\s?%)/g, m => m.replace(',', '.')).replace(/(?<=\bR\s?|€\s?)\d{1,3}(?: \d{3})+(?!\d)/g, m => m.replace(/ /g, ','));
   // Dates are blanked out with same-length filler so that offsets still match the text.
-  const t = eng.replace(DATES, m => '~'.repeat(m.length)).replace(/\u00a0/g, ' ').replace(SUMS, m => (/[*×÷/]|x[^x]*%|%[^%]*x/i.test(m) ? '~'.repeat(m.length) : m));
+  const t = eng.replace(DATES, m => '~'.repeat(m.length)).replace(/\u00a0/g, ' ').replace(SUMS, m => (/[*×÷/]|x[^x]*(?:%|hidden)|(?:%|hidden)[^%]*x/i.test(m) ? '~'.repeat(m.length) : m));
   const taken = new Uint8Array(t.length), out = [];
   const add = (type, m, value, extra = {}) => {
     const s = m.index, e = s + m[0].length;
@@ -45,9 +47,9 @@ export function findMentions(text) {
     else if (new RegExp(String.raw`(?:${BENCH})\s*(?:rate)?\s*(?:\([^)]*\))?\s*(?:\+|plus|minus|-)\s*$`, 'i').test(L) || new RegExp(String.raw`^\s*(?:over|above|below|\+|plus)\s*(?:the\s+)?(?:${BENCH})`, 'i').test(Rt)) x.spread = true;
     add('percent', m, toNum(m[1]), x);
   });
-  all(new RegExp(String.raw`(${CUR})\s?(${NUM})(\s?k\b|\s?lakhs?\b|\s?lacs?\b|\s?crores?\b|\s?million\b|\s?hazar\b)?`, 'gi'), m => {
+  all(new RegExp(String.raw`(${CUR})\s?(${NUM})(\s?k\b|\s?lakhs?\b|\s?lacs?\b|\s?crores?\b|\s?million\b|\s?hazar\b|mn?\b)?`, 'gi'), m => {
     const u = (m[3] || '').trim().toLowerCase();
-    const mult = u === 'k' ? 1e3 : /^la/.test(u) ? 1e5 : /^cr/.test(u) ? 1e7 : u === 'million' ? 1e6 : u === 'hazar' ? 1e3 : 1;
+    const mult = u === 'k' ? 1e3 : /^la/.test(u) ? 1e5 : /^cr/.test(u) ? 1e7 : u === 'million' || u === 'm' || u === 'mn' ? 1e6 : u === 'hazar' ? 1e3 : 1;
     const c = m[1].replace(/\.$/, '');
     add('money', m, toNum(m[2]) * mult, { currency: CURRENCY[c] ?? CURRENCY[c.toUpperCase()] ?? CURRENCY[c[0].toUpperCase() + c.slice(1).toLowerCase()] ?? null });
   });
@@ -65,17 +67,21 @@ export function findMentions(text) {
     const years = v / { day: 365, week: 52, fortnight: 26, month: 12, year: 1 }[unit];
     add('time', m, v, { unit, years });
   });
+  // "Tenure (months): 12", "Instalment Years: 1"
+  all(/\b(?:tenure|tenor|term|period|duration|instal?lment)?\s*\(?(?:in )?(months?|years?|weeks?|days?)\)?\s*[:|=]\s*(\d{1,3})\b(?!\s*(?:st|nd|rd|th|year|month|week|day|%|[.,]\d))/gi, m => { const at = m[0].length - m[2].length, u = m[1].toLowerCase().replace(/s$/, ''); add('time', { index: m.index + at, 0: m[2] }, Number(m[2]), { unit: u, years: Number(m[2]) / { day: 365, week: 52, month: 12, year: 1 }[u] }); });
   // "12 to 60 months": the 12 is a length of time too
   all(/\b(\d{1,3})\s*(?:-|–|to|and)\s*(?=\d{1,3}\s*-?\s*(day|week|month|year)s?\b)/gi, m => add('time', { index: m.index, 0: m[1] }, Number(m[1]), { unit: m[2].toLowerCase(), years: Number(m[1]) / { day: 365, week: 52, month: 12, year: 1 }[m[2].toLowerCase()] }));
   // Bare numbers: only useful next to words like "term", or when the offer names no currency at all
   const noCurrency = !out.some(m => m.type === 'money');
-  all(new RegExp(String.raw`(?<![\w.,/#-])(${NUM})(?![\w/-]|[.,]\d)`, 'g'), m => {
+  all(new RegExp(String.raw`(?<![\w.,/#-])(${NUM})(?![\w-]|[.,]\d|\/(?!\s?(?:mo|month|week|wk|day)\b))`, 'g'), m => {
     const v = toNum(m[1]); const before = t.slice(Math.max(0, m.index - 40), m.index);
     if (/(?:number of (?:re)?payments?|instal?lments|\bemis?|qists?|payments?|term|tenure|tenor|duration|months?|weeks?)[^.;\d\n]{0,12}$/i.test(before) && Number.isInteger(v) && v >= 1 && v <= 480) add('count', m, v, { freq: null });
     else if (/(?:\bno|number|ref|code|\bid|licen[cs]e|frn|nmls|stock|phone|call)\b\W{0,4}$/i.test(before) && !/number of/i.test(before)) return;
     else if (/mileage\W*$/i.test(before) || /^\s*(?:miles|km|people|customers|points|sq)/i.test(t.slice(m.index + m[0].length, m.index + m[0].length + 12))) return;
-    else if (v >= 10 && /^(?:\/-)?\s*(?:back |only |each )?(?:bi-?weekly|weekly|fortnightly|monthly|mahana|har (?:month|mahin|haft)|(?:every|per|a|each|\/)\s?(?:day|week|month|fortnight|mo\b))/i.test(t.slice(m.index + m[0].length, m.index + m[0].length + 22))) add('money', m, v, { currency: null });
+    else if (v >= 10 && /^(?:\/-)?\s*(?:back |only |each )?(?:bi-?weekly|weekly|fortnightly|monthly|mahana|har (?:month|mahin|haft)|(?:every|per|a|each|\/)\s?(?:day|week|wk|month|fortnight|mo\b))/i.test(t.slice(m.index + m[0].length, m.index + m[0].length + 22))) add('money', m, v, { currency: null });
     else if (noCurrency ? v >= 50 : v >= 1000 && !(Number.isInteger(v) && v >= 1900 && v <= 2100 && !/,/.test(m[1])) && /(?:return|re-?pay|pay|receive|get|loan|amount|price|total|instal?lment|qist|emi|advance|deposit|fee|charges?|wapas|:|=)\s*(?:back|only|just)?[\s:=-]*$/i.test(before)) add('money', m, v, { currency: null });
   });
-  return out.sort((a, b) => a.start - b.start);
+  out.sort((a, b) => a.start - b.start);
+  out.clean = t;   // the text with dates and written-out sums blanked
+  return out;
 }

@@ -8,37 +8,43 @@ const close = (a, b, rel = 0.004, abs = 0.06) => Math.abs(a - b) <= Math.max(abs
 const sum = a => a.reduce((s, x) => s + x, 0);
 const TAKEN = /(?<!not |never |n't )(?:deduct|payable now|paid today|paid at|pay cash|(?:lete|leta) h|taken (?:out|from)|withheld|kaat|cut from|less a )/i;
 const DEDUCT = /deduct|less a|net |receive|disburs|originat|processing|platform|upfront|up-front|in advance|first payment/i;
-const INSIDE = /includ|\binc\b|\bincl\b|billed (?:along )?with|added to (?:the|your) (?:loan|balance)|financed fee|lien/i;
+const INSIDE = /includ|based on (?:the|an?) |\binc\b|\bincl\b|billed (?:along )?with|added to (?:the|your) (?:loan|balance)|financed fee|lien/i;
 const AT_END = /option[- ]to[- ]purchase|purchase fee|completion fee|title fee/i;
-const SINGLE = /single (?:re)?payment|one (?:re)?payment|in full|pay ?day|lump sum|on day \d|bullet|rolled up|nothing to pay until|at redemption|on maturity|at maturity|in one go|ek saath|all at once/i;
+const SINGLE = /single (?:re)?payment|one (?:re)?payment|rolled[- ]up|in full|pay ?day|lump sum|on day \d|bullet|rolled up|nothing to pay until|at redemption|on maturity|at maturity|in one go|ek saath|all at once/i;
 
 // "Advance Rs 60,000" is money you pay, never the loan itself. ("Cash advance" is.)
 const notDeposit = (text, m, lp) => (m.type === 'money' && /price|qist|instal|qeemat|\bemi\b|naqad|cash rate|\/mo\b/i.test(text) && /(?<!cash )(?:\badvance|\bdeposit|down ?payment|\bbooking)\W{0,3}(?:is |of |only |sirf )?$/i.test(text.slice(Math.max(0, m.start - 26), m.start)) ? lp.map((x, k) => (/PRINCIPAL|FEE|NET|PRICE/.test(ROLES.money[k]) ? x - 9 : x)) : m.type === 'percent' && (/^\s*(?:representative )?\(?APRC?\b/i.test(text.slice(m.end, m.end + 22)) || !/fee|charge|commission|cost|per \D?100/i.test(text.slice(Math.max(0, m.start - 50), m.end + 40))) ? lp.map((x, k) => (ROLES.percent[k] === 'FEEPCT' ? x - 9 : x)) : lp);
 
+// "$25.84 per $1,000 borrowed": the 1,000 is the loan
+const perThousand = (text, m) => m.type === 'money' && m.value >= 1000 && m.value % 1000 === 0 && /(?:\bper|for every|for each)\s*$/i.test(text.slice(Math.max(0, m.start - 12), m.start));
 // Money for something else: a late fee, the income you need, delivery, one end of a range
-const ASIDE = /\b(?:late|nsf|returned|dishonou?r|bounced?|extension|penalt(?:y|ies)|overdue|missed?|min(?:imum|\.)?|max(?:imum|\.)?|up to|excess|income|salary|credit limit|delivery|msrp|stock|limit)\b[^.;|\n\d]{0,26}$/i;
+const ASIDE = /\b(?:late|nsf|returned|dishonou?r|bounced?|extension|penalt(?:y|ies)|overdue|missed?|min(?:imum|\.)?|max(?:imum|\.)?|up to|excess|income|salary|credit limit|delivery|stock|limit|settlement|total upfront|difference|sav(?:e|ing)s?|first[- ]year insurance|1st year (?:advance )?insurance|(?:daily|monthly) (?:interest|markup|mark-up|service charges?))\b[^.;|\n\d]{0,26}$/i;
 function aside(text, m) {
   if (m.type !== 'money' && m.type !== 'percent') return false;
-  const L = text.slice(Math.max(0, m.start - 44), m.start), R = text.slice(m.end, m.end + 26), n = String.raw`(?:£|€|\$|₹|₦|৳|₱|R|Rs\.?|PKR|KES|KSh)?\s?[\d,.]+\s?(?:%|k\b|lakh)?`;
-  if (ASIDE.test(L) || /^\s*(?:per (?:mile|instance|missed|late)|late|nsf)/i.test(R)) return true;
+  if (/\bmsrp\b[^.;|\n\d]{0,14}$/i.test(text.slice(Math.max(0, m.start - 30), m.start)) && /sale price|selling price|\bnow\b|\bdown\b/i.test(text)) return true;
+  const L = text.slice(Math.max(0, m.start - 44), m.start).replace(/~+/g, ' '), R = text.slice(m.end, m.end + 26), n = String.raw`(?:£|€|\$|₹|₦|৳|₱|R|Rs\.?|PKR|KES|KSh)?\s?[\d,.]+\s?(?:%|k\b|lakh)?`;
+  if (ASIDE.test(L) || /^\s*(?:per (?:mile|instance|missed|late)|late|nsf|settlement|early)/i.test(R)) return true;
   if (m.type === 'percent') return /^\s*(?:-|–|to)\s*\d[\d.]*\s?%/.test(R) || /\d\s?%?\s*(?:-|–|\bto)\s*$/.test(L);
   return new RegExp(String.raw`^\s*(?:-|–|to)\s*${n}(?!\s*(?:payment|per|a month))`, 'i').test(R) && /[£€$₹₦৳₱]|\bR|K/.test(R.slice(0, 8)) || /[\d]\s?(?:k|lakh)?\s*(?:-|–|\bto)\s*$/.test(L) && /from|between|loans?|amount|borrow/i.test(L);
 }
 
 // A site often lists its whole range first and then one worked example. Read the example.
 function exampleOnly(text, mentions) {
-  const at = text.search(/\b(?:(?:representative|typical|worked|loan|payment|repayment)\s+)?(?:example|illustration)\b(?!s)/i);
+  const at = text.search(/\b(?:(?:representative|typical|worked|loan|payment|repayment)\s+)?(?:example|illustration)\b(?:\s*(?:loan )?(?:scenario|calculation)?)(?=\s*(?:[:\n,|(-]|of |if |\d|borrow))/i);
+  if (/\b(?:this|the|each|an)\s*$/i.test(text.slice(Math.max(0, at - 6), at))) return mentions;
   if (at < 25) return mentions;
   const after = mentions.filter(m => m.start > at), before = mentions.filter(m => m.start < at);
   if (new Set(after.filter(m => m.type === 'money').map(m => m.value)).size < 2 || !after.some(m => m.type === 'time' || m.type === 'count') || !before.some(m => m.type === 'money')) return mentions;
   return mentions.map(m => (m.start < at && m.type !== 'percent' ? { ...m, role: 'OTHER' } : m));
 }
 
+const withClean = text => { const all = findMentions(text), kept = exampleOnly(text, all); kept.clean = all.clean; return kept; };
+
 function group(text, mentions, model) {
   const groups = [];
   mentions.forEach((m, i) => {
     // A tax on a fee, or the part added to a market rate, is never the loan's own rate.
-    const pin = m.role ?? (aside(text, m) ? 'OTHER' : null) ?? (m.down ? 'DEPPCT' : m.tax || m.spread ? 'OTHER' : null);
+    const pin = m.role ?? (m.per100 ? 'FEEPCT' : perThousand(text, m) ? 'PRINCIPAL' : m.type === 'money' && m.value === 0 ? 'OTHER' : null) ?? (aside(text, m) ? 'OTHER' : null) ?? (m.down ? 'DEPPCT' : m.tax || m.spread ? 'OTHER' : null);
     const lp = pin ? ROLES[m.type].map(r => (r === pin ? 0 : -99)) : notDeposit(text, m, logProbs(model, m.type, features(text, mentions, i)));
     const g = groups.find(g => g.type === m.type && (pin === 'OTHER') === (g.pin === 'OTHER') && (m.type === 'time' ? close(g.years, m.years, 0.003, 0.0005) : g.value === m.value) && (m.type !== 'percent' || g.lp.indexOf(Math.max(...g.lp)) === lp.indexOf(Math.max(...lp))));
     if (g) { g.all.push(m); g.lps.push(lp); g.freq ??= m.freq; g.lp = g.lp.map((_, k) => sum(g.lps.map(l => l[k])) / g.lps.length); }
@@ -66,10 +72,13 @@ function hypotheses(groups, width = 600) {
 
 // Drops money the lender gives (a deposit contribution) and never counts a subtotal and its parts twice.
 function realFees(groups, cost, text, tax) {
-  let f = groups.filter(g => !/deposit|contribut|discount|cashback|trade-?in|part[- ]exchange/i.test(text.slice(Math.max(0, g.start - 28), g.start))).map(g => g.value).sort((x, y) => y - x);
+  let f = groups.filter(g => !/deposit|contribut|discount|cashback|trade-?in|part[- ]exchange/i.test(text.slice(Math.max(0, g.start - 28), g.start))).flatMap(g => {
+    const names = new Set(g.all.map(m => (text.slice(Math.max(0, m.start - 60), m.start).match(/([a-z]+)[ -](?:fee|charge)s?\b[^a-z]*(?:\{?incl[^:]*:?\s*)?(?:₹|£|€|\$|Rs\.?|PKR)?\s*$/i) ?? [])[1]?.toLowerCase()).filter(Boolean));
+    return Array(Math.max(1, names.size)).fill(g.value);
+  }).sort((x, y) => y - x);
   if (tax) f = f.filter(x => !f.some(y => y > x && close(y, x * (1 + tax / 100), 0.004, 1)));   // 299 + 18% tax = 353
   for (const big of [...f]) {
-    const rest = f.filter(x => x !== big);
+    const rest = f.filter((x, i) => i !== f.indexOf(big));
     for (let m = 1; m < 1 << rest.length; m++) {
       const part = rest.filter((_, i) => m >> i & 1);
       if (part.length > 1 && close(sum(part), big, 0.001, 0.6)) { f = f.filter(x => !part.includes(x)); break; }
@@ -99,9 +108,9 @@ export function toTerms(a, text, { amounts = [], given = 0, tax = 0, anyTax = 0,
   if (t.principal == null && v('NET') != null) t.principal = v('NET');
   if (t.principal == null && v('TOTAL') != null && v('COST') != null) t.principal = v('TOTAL') - v('COST');
   t.total = v('TOTAL') ?? (v('COST') != null && t.principal != null ? t.principal + v('COST') : undefined);
-  t.payment = v('PAYMENT'); t.last = v('LAST');
+  t.payment = v('PAYMENT'); t.last = v('LAST') || undefined;
   t.years = a.TERM?.years;
-  const f0 = a.NPAY?.freq ?? (a.PAYMENT && (freqOf(text.slice(a.PAYMENT.end, a.PAYMENT.end + 16).split(/[.;|\n,](?!\d)/)[0]) ?? freqOf(text.slice(Math.max(0, a.PAYMENT.start - 40), a.PAYMENT.start).split(/[;|\n]|\.\s/).pop())));
+  const f0 = a.NPAY?.freq ?? (a.PAYMENT && (freqOf(text.slice(a.PAYMENT.end, a.PAYMENT.end + 24).replace(/\S*$/, w => (a.PAYMENT.end + 24 >= text.length ? w : '')).slice(0, 18).split(/[.;|\n,](?!\d)/)[0]) ?? freqOf(text.slice(Math.max(0, a.PAYMENT.start - 40), a.PAYMENT.start).split(/[;|\n]|\.\s/).pop())));
   const said = text.match(/frequency\W{1,4}([a-z][a-z -]{3,20})/i);
   const rhythm = freqOf(text.replace(/\d+(?:\s|-)?(?:days?|dys?|weeks?|months?|mnths?|years?|yrs?)\b/gi, ''));
   const f1 = f0 ?? (said ? freqOf(said[1]) : null) ?? (/week|fort|semi/.test(rhythm) && !/monthly|per month|a month|mahana/i.test(text) ? rhythm : null);
@@ -110,15 +119,20 @@ export function toTerms(a, text, { amounts = [], given = 0, tax = 0, anyTax = 0,
   const fees = realFees([a.FEE, ...(a.FEES ?? [])].filter(Boolean), v('COST'), text, tax || anyTax);
   const plusTax = tax && !fees.some((x, _, all) => all.some(y => close(x, y * tax / 100, 0.01, 1))) ? 1 + tax / 100 : 1;
   let fee = (fees.length ? sum(fees) : undefined) ?? (v('FEEPCT') != null && t.principal ? v('FEEPCT') / 100 * t.principal : undefined);
+  if (fees.length && t.principal && v('COST') != null) { // "service charge 1,415 a month", twelve times, is the interest already counted
+    const kept = fees.filter(x => ![t.years * 12, t.years * 365].some(k => k > 1.5 && close(x * Math.round(k), v('COST'), 0.012, 1)));
+    if (kept.length < fees.length) fee = kept.length ? sum(kept) : undefined;
+  }
   if (fee) fee *= plusTax;
   // "Total loan amount" can mean the loan with its fees added, not everything you pay back
   if (fee && v('TOTAL') != null && t.payment != null && a.NPAY == null && t.years && t.payment * t.years * 12 > 1.1 * v('TOTAL') && v('TOTAL') > t.principal && v('TOTAL') <= t.principal + 1.3 * fee && /loan amount\W*$/i.test(text.slice(Math.max(0, a.TOTAL.start - 24), a.TOTAL.start))) { a = { ...a, TOTAL: undefined }; t.total = undefined; t.feeIn = true; }
   if (fee && v('FEE') != null && v('FEEPCT') != null && t.principal) checks.push(['The fee matches its percentage', [fee, fee / plusTax, v('FEE')].some(x => close(x, v('FEEPCT') / 100 * t.principal, 0.02, 1))]);
   const downPct = a.FEEPCT && /^\s*(?:down|deposit|advance)/i.test(text.slice(a.FEEPCT.end, a.FEEPCT.end + 12));
   if (downPct && v('FEE') == null) fee = undefined;
-  const lump = t.payment == null && (a.NPAY?.value === 1 || (a.NPAY == null && t.years != null && (t.years <= 0.18 || SINGLE.test(text))));
+  const lump = t.payment == null && (a.NPAY?.value === 1 || (a.NPAY == null && t.years != null && (t.years <= 0.18 || SINGLE.test(text) || (a.TERM.unit === 'day' && !/instal|\bemis?\b|qist|repayments|monthly payment|per week|weekly/i.test(text)))));
+  if (lump && t.years > 0.18 && !SINGLE.test(text)) t.assumed.push('you pay it all back at once, at the end');
   if (a.FEEPCT?.per100 && t.principal && v('TOTAL') != null) checks.push(['The charge per 100 gives the total', close(t.principal * (1 + v('FEEPCT') / 100), v('TOTAL'), 0.01, 1)]);
-  if (lump && fee && t.principal && v('TOTAL') != null && close(t.principal + fee, v('TOTAL'), 0.001, 0.6) && !TAKEN.test(near(a.FEE ?? a.FEEPCT))) t.feeUsed = true;   // the "fee" is the whole cost
+  if (lump && fee && t.principal && v('TOTAL') != null && [0, v('COST') ?? 0].some(c => close(t.principal + fee + c, v('TOTAL'), 0.001, 0.6)) && !TAKEN.test(near(a.FEE ?? a.FEEPCT))) t.feeUsed = true;   // the "fee" is the whole cost
   if (a.FEEPCT?.per100 && t.principal && (t.total == null || (v('COST') != null && close(fee, v('COST'), 0.01, 1)) || close(t.principal + fee, t.total, 0.002, 0.5))) { t.total ??= t.principal + fee; t.feeUsed = true; }
   if (lump && fee && v('COST') != null && v('TOTAL') != null && t.principal && fee <= v('COST') * 1.001 && close(t.principal + v('COST'), v('TOTAL'), 0.002, 0.5) && !TAKEN.test(near(a.FEE ?? a.FEEPCT))) t.feeUsed = true;
   // "You receive 7,500, repay 10,000 after 7 days": what you borrow is what you pay back
@@ -141,20 +155,29 @@ export function toTerms(a, text, { amounts = [], given = 0, tax = 0, anyTax = 0,
     if (a.NPAY && t.last != null && (byTerm === a.NPAY.value + 1 || /(?:\+|and|plus|followed by|with|:|\|)[^.]{0,40}$/i.test(text.slice(Math.max(0, a.LAST.start - 60), a.LAST.start))) && byTerm !== a.NPAY.value) ns.add(a.NPAY.value + 1);
     if (a.NPAY) { ns.add(a.NPAY.value); if (t.last != null) ns.add(a.NPAY.value + 1); }
     if (byTerm) { ns.add(byTerm); if (wait && byTerm > wait * t.perYear) ns.add(byTerm - Math.round(wait * t.perYear)); }
-    let best = null;
+    let best = null; const atEnd = t.last != null && a.NPAY == null && byTerm && t.payment != null && t.last > t.payment ? t.last : null;
     for (const n of [...ns].filter(n => n >= 1 && n <= 4000)) {
       const paid = t.payment != null ? (t.last != null ? (n - 1) * t.payment + t.last : n * t.payment) : null;
       const goal = v('TOTAL') ?? (v('COST') != null && t.last == null ? t.total : null);
       const gap = paid != null && goal != null ? Math.min(...[0, fee ?? 0, dep ?? 0, (fee ?? 0) + (dep ?? 0), given, given + (dep ?? 0), v('PRICE') != null && t.principal ? v('PRICE') - t.principal : 0].map(x => Math.abs(paid + x - goal))) / goal : 0;
       if (!best || gap < best.gap - 1e-9) best = { n, gap, paid };
     }
+    if (atEnd && best) { // "24 months at 249 and a final 21,644": 23 payments and the big one, or 24 and the big one?
+      const goal = v('TOTAL') ?? t.total, sums = [(byTerm - 1) * t.payment + atEnd, byTerm * t.payment + atEnd], near = sums.map(x => (goal ? Math.min(...[0, dep ?? 0, fee ?? 0, (dep ?? 0) + (fee ?? 0)].map(y => Math.abs(x + y - goal))) : 0));
+      if ((goal && near[1] < near[0]) || (!goal && t.principal && sums[0] < t.principal)) { t.last = t.payment + atEnd; best = { n: byTerm, gap: goal ? near[1] / goal : 0, paid: sums[1] }; }
+    }
+    // The count and the total disagree, but another rhythm fits both: 104 weeks and 52 payments is every two weeks
+    if (best && v('TOTAL') != null && t.payment && t.years && t.last == null && best.gap > 0.02) {
+      const m = Math.round(v('TOTAL') / t.payment), f = Object.keys(PER_YEAR).find(k => close(m / PER_YEAR[k], t.years, 0.03, 0.02));
+      if (f && close(m * t.payment, v('TOTAL'), 0.001, 0.6)) { t.freq = f; t.perYear = PER_YEAR[f]; best = { n: m, gap: 0, paid: m * t.payment }; if (a.NPAY) a = { ...a, NPAY: undefined }; t.assumed.push(`payments are ${f}, because that fits the total`); }
+    }
     if (best) {
       t.n = best.n;
       if (a.NPAY && t.years) checks.push(['The number of payments fits the length', [0, wait ?? 0].some(w => close(best.n / t.perYear + w, t.years, 0.05, 0.05))]);
       // The total settles a smaller last payment that the offer doesn't spell out
-      if (best.paid != null && t.last == null && best.n > 1 && best.gap >= 0.006 && t.total != null && !steps(text)) {
+      if (best.paid != null && t.last == null && best.n > 1 && best.gap > 0 && Math.abs(best.paid - t.total) > 0.005 * best.n + 0.011 && t.total != null && !steps(text)) {
         const tail = t.total - (best.n - 1) * t.payment;
-        if (tail > 0 && tail < t.payment && t.total > (t.principal ?? 0)) { t.last = tail; best.gap = 0; best.tail = true; t.assumed.push('the last payment is smaller, so that the payments come to the total'); }
+        if (tail > 0 && tail < t.payment && t.total > (t.principal ?? 0)) { best.tail = best.gap >= 0.006; t.last = tail; best.gap = 0; if (tail < 0.97 * t.payment) t.assumed.push('the last payment is smaller, so that the payments come to the total'); }
       }
       if (best.paid != null && v('TOTAL') != null) { if (!best.tail) checks.push(['The payments add up to the total', best.gap < 0.006]); }
       if (t.payment == null && t.total != null) { t.payment = t.total / t.n; t.assumed.push('all payments are equal'); }
@@ -165,6 +188,10 @@ export function toTerms(a, text, { amounts = [], given = 0, tax = 0, anyTax = 0,
       const n = Math.round(v('TOTAL') / t.payment);
       if (n >= 1 && n <= 4000 && close(n * t.payment, v('TOTAL'))) { t.n = n; t.flows = schedule(n, t.perYear, t.payment); t.guessedN = true; t.assumed.push(`${n} payments, worked out from the total`); }
     }
+  }
+  if (t.flows && !lump && t.principal && t.last == null && /interest[- ]only/i.test(text) && t.payment * t.n < t.principal * 0.98 + (v('COST') ?? 0) && /principal|full amount|loan amount/i.test(text) && (v('COST') == null || close(t.payment * t.n, v('COST'), 0.02, 1))) {
+    t.last = t.payment + t.principal; t.flows = schedule(t.n, t.perYear, t.payment, t.last); t.assumed.push('you pay only interest until the end, then the whole loan');
+    const i = checks.findIndex(c => /add up to the total/.test(c[0])); if (i >= 0) checks[i][1] = close(t.payment * t.n + t.principal, v('TOTAL'));
   }
   const st = !lump && steps(text);
   if (st && t.principal) {
@@ -207,7 +234,9 @@ export function toTerms(a, text, { amounts = [], given = 0, tax = 0, anyTax = 0,
       // The sums decide first: borrowed + interest + fees = what you repay means the fees are already in the payments.
       const summed = (v('COST') == null && close(t.principal + fee, paid, 0.002, 0.05)) || [...(v('COST') != null ? [v('COST')] : []), ...(v('COST') == null ? amounts.filter(x => ![t.principal, v('TOTAL'), ...fees].some(y => y != null && Math.abs(x - y) < 0.005)) : [])].some(c => c > 0 && close(t.principal + c + fee, paid, v('COST') != null ? 0.002 : 0.0004, 0.6) && !close(t.principal + c, paid, 0.0005, 0.02));
       // A US "finance charge" and "amount financed" already count every fee, by law.
-      const inCost = summed || (v('COST') != null && fee <= v('COST') && close(paid - t.principal, v('COST'), 0.01, 0.6) && /finance charge|cost of credit|charge for credit/i.test(near(a.COST)));
+      // Total and payments agree, and there's more on top than interest alone: the fees are what fills the gap
+      const gapFilled = v('TOTAL') != null && v('PAYMENT') != null && v('COST') != null && close(paid, v('TOTAL'), 0.0005, 0.6) && paid - t.principal - v('COST') > 0.8 * fee;
+      const inCost = summed || gapFilled || (v('COST') != null && fee <= v('COST') && close(paid - t.principal, v('COST'), 0.01, 0.6) && /finance charge|cost of credit|charge for credit/i.test(near(a.COST)));
       const py = t.perYear ?? 12, financed = yearly != null && n && t.payment != null && t.last == null && close(t.payment, levelPayment(t.principal + fee, yearly / 100 / py, n), 0.004) && !close(t.payment, levelPayment(t.principal, yearly / 100 / py, n), 0.004);
       const financedFees = v('PRICE') != null && v('PRINCIPAL') != null && close(v('PRICE') + fee - (dep ?? 0), v('PRINCIPAL'), 0.0005, 0.5);
       if (financedFees) checks.push(['Price plus fees minus deposit is the amount borrowed', true]);
@@ -230,7 +259,7 @@ export function toTerms(a, text, { amounts = [], given = 0, tax = 0, anyTax = 0,
 // "Deferral period: 6 months", "first payment after 3 months": years before the clock of payments starts
 function waitFor(text) {
   const u = String.raw`(\d{1,2})\s*-?\s*(day|week|month)s?`;
-  const m = text.match(new RegExp(String.raw`(?:deferral period|deferred (?:for|by)|payment holiday(?: of)?|no payments?(?: and no interest| or interest)?(?: for)?(?: the first)?|first (?:payment|instal?lment) (?:is )?(?:after|in))\W{0,4}${u}`, 'i')) ?? text.match(new RegExp(String.raw`${u}\s*(?:deferral|deferred|payment holiday|interest[- ]free deferral)`, 'i'));
+  const m = text.match(new RegExp(String.raw`(?:deferral period|deferred (?:for|by)|payment holiday(?: of)?|pay nothing(?: for)?|nothing to pay for|non-?payment period|no payments?(?: and no interest| or interest)?(?: for)?(?: the first)?|first (?:payment|instal?lment) (?:is )?(?:after|in))\W{0,4}${u}`, 'i')) ?? text.match(new RegExp(String.raw`${u}\s*(?:deferral|deferred|payment holiday|interest[- ]free deferral|(?:to|until|before) (?:the |your )?first (?:payment|instal?lment))`, 'i'));
   const from = text.match(/\bfrom month (\d{1,2})\b/i);
   if (!m) return from && from[1] > 1 ? (from[1] - 1) / 12 : null;
   const y = Number(m[1]) / { day: 365, week: 52, month: 12 }[m[2].toLowerCase()];
@@ -245,7 +274,7 @@ function score(h, text, useMoney, facts) {
   let s = h.s;
   if (useMoney) {
     for (const [, ok] of t.checks) s += ok ? 2.5 : -2.5;
-    if ((h.a.DEPOSIT || h.a.DEPPCT) && !h.a.PRICE) s -= 6;                       // a deposit needs something to be a deposit on
+    if ((h.a.DEPOSIT || h.a.DEPPCT) && !h.a.PRICE && !(h.a.DEPOSIT && h.a.PRINCIPAL && h.a.COST && h.a.TOTAL && close(h.a.PRINCIPAL.value + h.a.COST.value + h.a.DEPOSIT.value, h.a.TOTAL.value, 0.001, 0.6))) s -= 6;                       // a deposit needs something to be a deposit on
     if (h.a.PRICE && !h.a.DEPOSIT && !h.a.DEPPCT && h.a.PRINCIPAL) s -= 3;
     if (h.a.DEPOSIT && h.a.DEPPCT) s -= close(h.a.DEPPCT.value / 100 * (h.a.PRICE?.value ?? 0), h.a.DEPOSIT.value, 0.02, 1) ? 0 : 6;
     if (h.a.PAYMENT && t.n > 1 && t.principal && h.a.PAYMENT.value > t.principal) s -= 12;   // no single instalment is bigger than the loan
@@ -274,7 +303,7 @@ function factsOf(text, groups, convention) {
 const NOMINAL = new Set(['PHP', 'NGN', 'LKR', 'BDT', 'USD', 'INR', 'PKR', 'CAD', 'AUD', 'NZD', 'ZAR', 'KES', 'AED', null]);
 
 export function readOffer(text, { convention, model = weights, useMoney = true } = {}) {
-  const mentions = exampleOnly(text, findMentions(text)), groups = group(text, mentions, model);
+  const mentions = withClean(text), groups = group(text, mentions, model);
   const facts = factsOf(text, groups, convention);
   const hyps = hypotheses(groups, useMoney ? 400 : 1).map(h => score(h, text, useMoney, facts)).sort((a, b) => b.total - a.total);
   return finish(text, groups, hyps[0], convention);
@@ -282,7 +311,7 @@ export function readOffer(text, { convention, model = weights, useMoney = true }
 
 // Same maths, with roles fixed by the user or by another reader. roles: one role per group.
 export function readWithRoles(text, roles, { convention, model = weights } = {}) {
-  const groups = group(text, exampleOnly(text, findMentions(text)), model), a = {};
+  const groups = group(text, withClean(text), model), a = {};
   groups.forEach((g, i) => { if (!roles[i] || roles[i] === 'OTHER') return; if (roles[i] === 'FEE' && a.FEE) (a.FEES ??= []).push(g); else a[roles[i]] = g; });
   return finish(text, groups, { a, tags: roles, t: toTerms(a, text, factsOf(text, groups, convention)) }, convention);
 }
@@ -291,7 +320,7 @@ function finish(text, groups, best, convention) {
   const t = best?.t ?? { checks: [], assumed: [] }, a = best?.a ?? {};
   const waits = /\bdeferral period|\bdeferred (?:for|period|payment)|payment holiday|no payments? (?:for|until)|buy now,? pay later/i.test(text);
   if (waits && !t.wait) t.flows = null; // interest may run during the gap and the offer rarely says how
-  const hidden = t.flows && a.LAST == null && !t.stepped && a.PAYMENT && /optional final payment|balloon|gmfv|guaranteed (?:minimum )?future value/i.test(text) && !/no (?:balloon|optional final)/i.test(text);
+  const hidden = t.flows && a.LAST == null && !t.stepped && a.PAYMENT && /optional final payment|balloon|gmfv|guaranteed (?:minimum )?future value/i.test(text) && !/no (?:balloon|optional final)|final (?:re)?payment[^.\d]{0,20}0(?:\.00)?(?![\d.,]*[1-9])/i.test(text);
   if (hidden) t.flows = null;
   const lease = /\blease\b(?! purchase)/i.test(text) && !/hire purchase|loan/i.test(text);
   if (lease) t.flows = null;
@@ -301,7 +330,7 @@ function finish(text, groups, best, convention) {
     advertised: a.RATE ? { value: a.RATE.value, per: 'year' } : a.MRATE ? { value: a.MRATE.value, per: 'month' } : a.DRATE ? { value: a.DRATE.value, per: 'day' } : null,
     numbers: groups.map((g, i) => ({ type: g.type, value: g.value, role: best?.tags[i] ?? 'OTHER', sure: Math.exp(g.lp[ROLES[g.type].indexOf(best?.tags[i] ?? 'OTHER')]), spans: g.all.map(m => [m.start, m.end]) })) };
   if (t.flows && t.inHand > 0) {
-    const eff = effectiveRate(t.inHand, t.flows), pct = (e, per = t.perYear) => (e == null ? null : 100 * toConvention(e, per, conv));
+    const eff = effectiveRate(t.inHand, t.flows), pct = (e, per = t.perYear) => { const x = e == null ? null : 100 * toConvention(e, per, conv); return x != null && Math.abs(x) < 0.02 ? 0 : x; };
     out.apr = pct(eff); out.effective = eff == null ? null : 100 * eff; out.nominal = eff == null ? null : 100 * toConvention(eff, t.perYear, 'nominal');
     if (t.altFlows) out.range = [out.apr, pct(effectiveRate(t.inHand, t.altFlows), t.altPerYear)].sort((x, y) => x - y);
     else if (t.altInHand && !t.fromRate) { const other = pct(effectiveRate(t.altInHand, t.flows)); if (other != null && Math.abs(other - out.apr) > Math.max(0.5, 0.02 * out.apr)) out.range = [other, out.apr].sort((x, y) => x - y); }
@@ -330,6 +359,7 @@ function finish(text, groups, best, convention) {
     if (t.why === 'shape') out.ask.push('Do I pay it all back at once, or in monthly payments?');
     if (t.why === 'flat') out.ask.push('Is the interest flat (on the full amount) or reducing (on what I still owe)?');
     if (t.fee && t.assumed.some(x => /fee/.test(x))) out.ask.push('Is the fee taken out of the money I receive, or added to my payments?');
+    if (t.fee && /(?:\+|plus|and)\s*(?:gst|fed|vat|tax)\b/i.test(text) && !groups.some(g => g.tax)) out.ask.push('How much is the tax on the fee? It is not in this answer.');
     if (t.fee == null && !a.NET) out.ask.push('Are there any fees that are not in this offer?');
   }
   if (out.apr == null && !out.ask.length) out.ask.push('What do I receive, what is each payment, and when is it due?');

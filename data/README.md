@@ -16,3 +16,8 @@ The reader is frozen in the commit that adds this paragraph. Everything above is
 2. Each example must state enough for a careful person to work out one rate. An example that doesn't is kept in a separate list and isn't scored.
 3. A second assistant reads the terms again without seeing the first one's answer. Where the two disagree, the ad is read a third time from its source before any score is looked at.
 4. Same rule for "right" as before: within 0.5 points, or 2% of very high rates, with every percentage hidden. The result is reported whatever it is, and the reader isn't changed after it.
+
+## What happened, and the fourth test
+The third test gave 148 of 214 (commit `3e43687`, `eval/results-third-freeze.json`). The version before it gets 135 on the same ads. The misses were then studied and fixed, so those 214 ads are practice material now.
+
+The reader is frozen again in the commit that adds this paragraph. The fourth test follows the same four rules, on websites that aren't in any earlier set. Its result is the one to quote for the version in this repo, whatever it is, and `src/` doesn't change after it.

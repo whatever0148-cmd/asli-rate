@@ -10,8 +10,9 @@ const toks = s => (s.toLowerCase().match(KEEP) || []).map(w => (/^\d/.test(w) ? 
 
 export function features(text, mentions, i) {
   const m = mentions[i], f = ['b'];
-  const L = toks(text.slice(Math.max(0, m.start - 90), m.start)).slice(-8);
-  const R = toks(text.slice(m.end, m.end + 70)).slice(0, 6);
+  text = mentions.clean ?? text;
+  const left = text.slice(Math.max(0, m.start - 260), m.start).replace(/~+/g, ' '), right = text.slice(m.end, m.end + 200).replace(/~+/g, ' ');
+  const L = toks(left.slice(-90)).slice(-8), R = toks(right.slice(0, 70)).slice(0, 6);
   const at = (a, k) => a[k] ?? '<>';
   for (let k = 1; k <= 3; k++) { f.push(`l${k}=${at(L, L.length - k)}`, `r${k}=${at(R, k - 1)}`); }
   L.forEach(w => /[a-z]/.test(w) && f.push('L=' + w));
@@ -19,7 +20,7 @@ export function features(text, mentions, i) {
   for (let k = 0; k + 1 < L.length; k++) f.push(`LL=${L[k]}_${L[k + 1]}`);
   for (let k = 0; k + 1 < R.length; k++) f.push(`RR=${R[k]}_${R[k + 1]}`);
   // nearest heading, for tables pasted as "Loan amount: £500 | Fee: £20"
-  const head = text.slice(Math.max(0, m.start - 60), m.start).match(/([a-z][a-z ()/'-]{2,40})\s*[:=|]\s*(?:\S\s)?$/i);
+  const head = left.slice(-60).match(/([a-z][a-z ()/'-]{2,40})\s*[:=|]\s*(?:\S\s)?$/i);
   if (head) for (const w of toks(head[1])) f.push('H=' + w);
   if (/^\s*[-–]\s*[£€$₹\d]|^\s*(?:to|and|–)\s+[£€$₹\d]/i.test(text.slice(m.end, m.end + 8))) f.push('rangeR');
   if (/(?:to|and|[-–]|between|from|up to|maximum|minimum)\s*$/i.test(text.slice(0, m.start).slice(-10))) f.push('rangeL');

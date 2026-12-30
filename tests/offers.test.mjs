@@ -11,7 +11,7 @@ const CASES = [
   ["Personal loan of 5 lakh for 3 years at 18% p.a. reducing. EMI Rs 18,076",18],
   ["Loan of ₹1,00,000 at 1% per month reducing for 24 months. EMI ₹4,707. Processing fee ₹2,000 + GST 18% (₹360).",14.4],
   ["Haier fridge Rs 95,000 cash. Installment plan: advance 30% and 12 months x Rs 7,500",59.9],
-  ["Loan amount: Rs. 50,000/-. Tenure: 90 days. Total repayable: Rs. 68,000/-. Processing fee Rs. 2,500/- deducted upfront.",[175.2,243.9]],
+  ["Loan amount: Rs. 50,000/-. Tenure: 90 days. Total repayable: Rs. 68,000/-. Processing fee Rs. 2,500/- deducted upfront.",175.2],
   ["Loan Rs 10,000. You will receive Rs 7,500. Repay Rs 10,000 after 7 days.",1738],
   ["Honda CD 70 price Rs 160,000. Advance Rs 60,000. 12 monthly qist Rs 12,500 each.",82.4],
   ["Dear customer u r aproved 4 loan Rs25000. Service chrg Rs3750 deducted. Repay Rs32500 in 30 dys.",644],
