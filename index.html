@@ -5,60 +5,79 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Asli Rate: what a loan offer really costs a year</title>
 <meta name="description" content="Paste a loan offer. See what it really costs a year, or what the offer isn't telling you. Runs in your browser.">
+<meta name="theme-color" content="#e9f0ec">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Asli Rate">
+<meta property="og:title" content="Asli Rate: what a loan offer really costs a year">
+<meta property="og:description" content="Paste a loan offer. See what it really costs a year, or what the offer isn't telling you. Runs in your browser.">
 <link rel="icon" href="logo.svg" type="image/svg+xml">
 <link rel="stylesheet" href="styles.css">
+<link rel="modulepreload" href="app.js">
+<link rel="modulepreload" href="results.mjs">
+<link rel="modulepreload" href="src/read.mjs">
+<link rel="modulepreload" href="src/mentions.mjs">
+<link rel="modulepreload" href="src/roles.mjs">
+<link rel="modulepreload" href="src/apr.mjs">
+<link rel="modulepreload" href="src/weights.mjs">
+<noscript><style>.desk,#tally,.grids,.proof .legend,#gaps,#allads,.js{display:none!important}</style></noscript>
 </head>
 <body>
+<a class="skip" href="#top">Skip to the main part</a>
 <header class="top">
   <a class="brand" href="#top"><img src="logo.svg" alt="" width="40" height="40"><span>Asli Rate</span></a>
-  <nav><a href="#proof">How well it reads</a><a href="#gap">Ads that don't match</a><a href="#limits">Limits</a><a href="https://github.com/whatever0148-cmd/asli-rate">Code</a></nav>
+  <nav aria-label="On this page"><a href="#proof">Tests</a><a href="#gap">Ads that don't match</a><a href="#limits">Limits</a><a href="https://github.com/whatever0148-cmd/asli-rate">Code</a></nav>
 </header>
-<main id="top">
+<main id="top" tabindex="-1">
   <section class="intro">
     <h1>What does that loan really cost a year?</h1>
     <p>Paste the offer as you got it. Asli Rate finds the numbers, checks that they add up, and works out the true yearly rate. <i>Asli</i> means “real” in Urdu and Hindi.</p>
   </section>
 
+  <noscript><p class="badge warn"><b>This page needs JavaScript.</b> The rate is worked out on your own phone or computer, so nothing shows until you turn JavaScript on. You can still read about the tests and limits below.</p></noscript>
+
   <section class="desk" aria-label="Check an offer">
     <div class="paper">
-      <div class="slots" role="tablist" aria-label="Offers">
-        <button role="tab" id="slot0" aria-selected="true">Offer 1</button>
-        <button role="tab" id="slot1" aria-selected="false">Offer 2</button>
+      <div class="slots" role="group" aria-label="Which offer">
+        <button type="button" id="slot0" aria-pressed="true">Offer 1</button>
+        <button type="button" id="slot1" aria-pressed="false">Offer 2</button>
       </div>
+      <a id="peek" class="peek" href="#answer" hidden></a>
       <label for="offer">Loan offer</label>
       <textarea id="offer" rows="8" spellcheck="false" placeholder="Paste a text message, an ad or a page from the loan agreement"></textarea>
       <div class="row">
         <label for="sample">Try one</label>
         <select id="sample"></select>
-        <button id="clear" class="quiet">Clear</button>
+        <button type="button" id="clear" class="quiet">Clear</button>
       </div>
       <div id="read" hidden>
         <h2>What it read</h2>
         <p id="marked"></p>
         <p class="hint">Got one wrong? Press a marked number to change what it means.</p>
-        <div id="fix" hidden><label for="role">This number is</label> <select id="role"></select> <button id="fixdone" class="quiet">Done</button></div>
+        <div id="fix" role="group" aria-label="Change this number" hidden><label for="role">This number is</label> <select id="role"></select> <button type="button" id="fixdone" class="quiet">Done</button></div>
       </div>
     </div>
-    <div class="answer" id="answer" aria-live="polite"></div>
+    <div class="answer" id="answer" role="region" aria-label="Answer" tabindex="-1"><p class="lead">Loading the reader. You can paste your offer now.</p></div>
+    <p class="sr" id="say" role="status"></p>
   </section>
 
   <section id="compare" class="compare" hidden></section>
 
   <section id="proof" class="proof">
-    <h2>Tested on 138 real loan ads it had never seen</h2>
-    <p>Lenders and loan apps in the UK, US, Ireland, India, Canada, South Africa and the Philippines publish worked examples. The reader was frozen first, then the ads were collected, and every percent sign was hidden. Could it get the yearly rate back from the money alone?</p>
+    <h2>Tested on 221 real loan ads it had never seen</h2>
+    <p>They come from 133 websites and apps in 21 countries, 22 of them from Pakistan. The reader was frozen first, then the ads were collected, and every percent sign was hidden. Could it get the yearly rate back from the money alone?</p>
     <div class="tally" id="tally"></div>
     <div class="grids">
       <figure><figcaption><b>Asli Rate</b> <span id="ours"></span></figcaption><div class="dots" id="dots1"></div></figure>
       <figure><figcaption><b>Keyword reader</b>, same money maths <span id="theirs"></span></figcaption><div class="dots" id="dots2"></div></figure>
     </div>
     <ul class="legend"><li><i class="r"></i>right</li><li><i class="w"></i>not right, but it warned or gave no answer</li><li><i class="x"></i>wrong, no warning</li></ul>
-    <p class="fine">Right means within half a percentage point, or within 2% of very high rates, of the rate worked out separately from each ad's own terms. The first 92 ads tested the first version, the next 46 tested the version you're using. Point at a square for its numbers.</p>
+    <p class="fine">Right means within half a percentage point, or within 2% of very high rates, of the rate worked out separately from each ad's own terms. It did best on UK and European ads (88 of 101) and worst on ads from South Asia, Africa and the Philippines (38 of 54). A large chatbot that took its time read 220 of the 221, but you have to send it your offer. <span class="js">Tap or point at a square for its numbers, or open the table.</span></p>
+    <details id="allads"><summary>See every ad in a table</summary><div id="adtable"></div></details>
   </section>
 
   <section id="gap" class="gap">
-    <h2>19 of 135 published APRs don't follow from the numbers beside them</h2>
-    <p>In 17 of the 19 the numbers cost more than the APR says. Some show the plain interest rate as the APR, some leave out a fee, some use rounded payments. Two Canadian examples say 23% where the payments shown cost over 300%.</p>
+    <h2>17 of 154 published APRs don't follow from the numbers beside them</h2>
+    <p>In 12 of the 17 the numbers cost more than the APR says. The causes we could see are a fee left out, flat interest shown as the APR, and different ways of counting days.</p>
     <div id="gaps"></div>
     <p class="fine">Lenders aren't named here because an example can be out of date, and a page can round. Each source is listed in <code>data/</code> in the code.</p>
   </section>
@@ -67,7 +86,8 @@
     <h2>What to check yourself</h2>
     <ul>
       <li>It only knows what the offer says. A fee that isn't written down isn't in the answer.</li>
-      <li>It can't do loans where payments start late, credit cards, overdrafts, or rates that will change.</li>
+      <li>It reads some offers wrong. In the test, 17 of 221 were wrong with no warning, so look at what it marked before you trust the rate.</li>
+      <li>It can't do credit cards, overdrafts, leases, or rates that will change. When payments start late, it needs to be told how late.</li>
       <li>“It adds up” means the offer agrees with itself. It doesn't mean the lender is licensed or honest.</li>
       <li>A lower yearly rate over a longer time can still cost more money in total.</li>
       <li>This is a calculator for learning, not financial advice. Read the agreement before you sign.</li>
@@ -76,7 +96,7 @@
   </section>
 </main>
 <footer>Made by Ahmed for AI in Finance: Investing &amp; Financial Decisions, 2026. <a href="https://github.com/whatever0148-cmd/asli-rate">Code and data</a></footer>
-<div id="tip" role="status" hidden></div>
-<script type="module" src="app.js"></script>
+<div id="tip" aria-hidden="true" hidden></div>
+<script type="module" src="app.js" onerror="document.getElementById('answer').textContent='The reader did not load. Check your connection, then reload the page.'"></script>
 </body>
 </html>

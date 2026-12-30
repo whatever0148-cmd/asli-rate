@@ -3,6 +3,10 @@
 - `dev.jsonl`: real loan ads read while the reader was being built. It was fitted to these, so its score on them means little.
 - `test.jsonl`: 92 real loan ads collected after the first freeze (`7f0e2d0`). Later used to fix bugs.
 - `test2.jsonl`: 46 more, collected after the second freeze (`8dff0b7`).
+- `test3.jsonl`: 214 more, collected after the third freeze (`7de7fd2`).
+- `test4.jsonl`: 221 more, collected after the fourth freeze (`ef84360`). **This is the score to quote.** The files above are practice material now.
+- `chatbot.jsonl`: the second reading of each test ad, with the chatbot's own estimate of the rate.
+- `not-scored.jsonl`: examples left out of tests 3 and 4, each with the reason.
 
 Up to four examples were taken from each page, in page order. Kept out: examples already in `dev.jsonl` on another site, price ranges, and examples with no payment or total.
 
@@ -23,3 +27,5 @@ The third test gave 148 of 214 (commit `3e43687`, `eval/results-third-freeze.jso
 The reader is frozen again in the commit that adds this paragraph. The fourth test follows the same four rules, on websites that aren't in any earlier set. Its result is the one to quote for the version in this repo, whatever it is, and `src/` doesn't change after it.
 
 Settled before the fourth test was scored: 227 ads were collected (two repeats already dropped). The two readings agreed on 215. Of the other 12, three contradict themselves or need a guess and three need a percentage that the test hides, so those six are in `not-scored.jsonl` with the reason. For the other six the first reading was kept, because the lender's own published rate or wording supports it. That leaves 221.
+
+**Result: 181 of 221** (`eval/results-fourth-freeze.json`, every ad in `eval/outcomes.json`). Earlier versions on the same 221 ads: 156 (`8dff0b7`) and 166 (`7de7fd2`).
