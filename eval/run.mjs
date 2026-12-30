@@ -44,7 +44,7 @@ const money = rows.filter(o => !o.needsPct), pub = o => o.apr;
 const supported = money.filter(o => o.apr != null && right(o.gold.apr, o.apr));
 report.publishedSupported = { of: money.filter(o => o.apr != null).length, k: supported.length };
 table('A. Every % hidden. Truth = the APR the lender publishes', supported, hidePercent, pub);
-table('B. Every % hidden. Truth = APR worked out by hand from the offer\'s own numbers', money, hidePercent, o => o.gold.apr);
+table('B. Every % hidden. Truth = APR worked out from the offer\'s own numbers', money, hidePercent, o => o.gold.apr);
 table('C. Only the APR hidden. Truth = the APR the lender publishes', rows.filter(o => o.apr != null), hideApr, pub);
 console.log(`\nPublished APRs that their own numbers support: ${supported.length} of ${report.publishedSupported.of}`);
 const inRange = money.map(o => [o, readOffer(hidePercent(o.text), { convention: o.gold.conv })]).filter(([, r]) => r.range);

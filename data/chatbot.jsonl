@@ -1,0 +1,352 @@
+{"set": "test", "id": "t01", "apr": 6.1, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 193.03]]}, "note": ""}
+{"set": "test", "id": "t04", "apr": 42.6, "terms": {"p": 1000, "f": "monthly", "seq": [[12, 100.46]]}, "note": ""}
+{"set": "test", "id": "t07", "apr": 20.1, "terms": {"p": 6000, "f": "monthly", "seq": [[48, 177.25]]}, "note": ""}
+{"set": "test", "id": "t10", "apr": 42.5, "terms": {"p": 1000, "f": "monthly", "seq": [[11, 101], [1, 92.93]]}, "note": "12 x 101 exceeds stated total; assumed smaller last payment"}
+{"set": "test", "id": "t13", "apr": 20.9, "terms": {"p": 5500, "f": "monthly", "seq": [[48, 164.89]]}, "note": ""}
+{"set": "test", "id": "t16", "apr": 49.9, "terms": {"p": 1200, "f": "monthly", "seq": [[18, 90.46]]}, "note": ""}
+{"set": "test", "id": "t19", "apr": 300, "terms": {"p": 1000, "f": "monthly", "seq": [[12, 163.34]]}, "note": ""}
+{"set": "test", "id": "t22", "apr": 2.9, "terms": {"p": 44249, "f": "monthly", "seq": [[47, 499], [1, 24751]]}, "note": "stated total is 1,000 lower than the parts add up to"}
+{"set": "test", "id": "t25", "apr": 2.9, "terms": {"p": 48603.76, "f": "monthly", "seq": [[47, 555], [1, 26842.6]]}, "note": ""}
+{"set": "test", "id": "t28", "apr": 11.7, "terms": {"p": 14900, "f": "monthly", "seq": [[48, 271.28], [1, 6966]]}, "note": "payment count inferred; stated total about 20 lower than parts"}
+{"set": "test", "id": "t31", "apr": 5.85, "terms": {"p": 20000, "f": "monthly", "seq": [[60, 383.87]]}, "note": ""}
+{"set": "test", "id": "t34", "apr": 6.4, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 194.41]]}, "note": ""}
+{"set": "test", "id": "t37", "apr": 7.2, "terms": {"p": 15000, "f": "monthly", "seq": [[60, 296.95]]}, "note": ""}
+{"set": "test", "id": "t40", "apr": 2.18, "terms": {"p": 1000, "f": "monthly", "seq": [[24, 42.62]]}, "note": ""}
+{"set": "test", "id": "t43", "apr": 6.7, "terms": {"p": 3000, "f": "monthly", "seq": [[60, 59]]}, "note": "payment rounded to whole dollars"}
+{"set": "test", "id": "t46", "apr": 32.3, "terms": {"p": 47935, "f": "monthly", "seq": [[12, 4728]]}, "note": ""}
+{"set": "test", "id": "t49", "apr": 6.0, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 192.59]]}, "note": ""}
+{"set": "test", "id": "t52", "apr": 99.9, "terms": {"p": 2000, "f": "monthly", "seq": [[24, 158.5]]}, "note": ""}
+{"set": "test", "id": "t55", "apr": 4.65, "terms": {"p": 1000, "f": "monthly", "seq": [[48, 22.87]]}, "note": ""}
+{"set": "test", "id": "t58", "apr": 7.12, "terms": {"p": 1000, "f": "monthly", "seq": [[60, 19.86]]}, "note": ""}
+{"set": "test", "id": "t61", "apr": 7.0, "terms": {"p": 1000, "f": "monthly", "seq": [[120, 11.61]]}, "note": ""}
+{"set": "test", "id": "t64", "apr": 10.49, "terms": {"p": 1000, "f": "monthly", "seq": [[120, 13.49]]}, "note": ""}
+{"set": "test", "id": "t67", "apr": 4.06, "terms": {"p": 20000, "f": "monthly", "seq": [[60, 368.87]]}, "note": ""}
+{"set": "test", "id": "t70", "apr": 9.7, "terms": {"p": 20000, "f": "monthly", "seq": [[60, 422]]}, "note": ""}
+{"set": "test", "id": "t73", "apr": 4.99, "terms": {"p": 1000, "f": "monthly", "seq": [[63, 18.08]]}, "note": ""}
+{"set": "test", "id": "t76", "apr": 99.0, "terms": {"p": 1500, "f": "monthly", "seq": [[12, 201.63]]}, "note": ""}
+{"set": "test", "id": "t79", "apr": 35.99, "terms": {"p": 2000, "f": "monthly", "seq": [[36, 91.6]]}, "note": ""}
+{"set": "test", "id": "t82", "apr": 12.0, "terms": {"p": 85482, "f": "monthly", "seq": [[47, 1682.56], [1, 34511.06]]}, "note": "balloon taken with 48th payment; 1 pound fee inferred from total"}
+{"set": "test", "id": "t85", "apr": 9.9, "terms": {"p": 999.99, "f": "monthly", "seq": [[60, 20.99]]}, "note": ""}
+{"set": "test", "id": "t88", "apr": 10.7, "terms": {"p": 14000, "f": "monthly", "seq": [[60, 198.09], [47, 196.94], [1, 426.94]]}, "note": "fees added to loan; exit fee paid with last payment"}
+{"set": "test", "id": "t91", "apr": 357, "terms": {"p": 700, "f": "weekly", "seq": [[12, 87.5]]}, "note": "payment shown as about 88; used total 1,050 / 12"}
+{"set": "test2", "id": "u02", "apr": 8.9, "terms": {"p": 10000, "f": "monthly", "seq": [[48, 246.75]]}, "note": ""}
+{"set": "test2", "id": "u05", "apr": 717, "terms": {"p": 200, "f": "weekly", "seq": [[22, 14]]}, "note": ""}
+{"set": "test2", "id": "u08", "apr": 3.9, "terms": {"p": 28440, "f": "monthly", "seq": [[36, 349.67], [1, 18640.73]]}, "note": "36 payments inferred from total payable"}
+{"set": "test2", "id": "u11", "apr": 0, "terms": {"p": 1500, "f": "monthly", "seq": [[24, 62.5]]}, "note": ""}
+{"set": "test2", "id": "u14", "apr": 24.99, "terms": {"p": 2000, "f": "monthly", "seq": [[24, 106.73]]}, "note": ""}
+{"set": "test2", "id": "u17", "apr": 41.8, "terms": {"p": 40000, "f": "monthly", "seq": [[36, 1968]]}, "note": "fees assumed added to loan, borrower receives 40,000"}
+{"set": "test2", "id": "u20", "apr": 4.0, "terms": {"p": 1000, "f": "monthly", "seq": [[12, 85.15]]}, "note": ""}
+{"set": "test2", "id": "u23", "apr": 40.8, "terms": {"p": 10000, "f": "monthly", "seq": [[24, 616.13]]}, "note": "assumed 616.13 already includes service fee; advertised APR may exclude it"}
+{"set": "test2", "id": "u26", "apr": 391, "terms": {"p": 300, "days": 14, "total": 345}, "note": ""}
+{"set": "test2", "id": "u29", "apr": 7.74, "terms": {"p": 1000, "f": "monthly", "seq": [[144, 10.68]]}, "note": ""}
+{"set": "test2", "id": "u32", "apr": 5.44, "terms": {"p": 1000, "f": "monthly", "seq": [[36, 30.17]]}, "note": ""}
+{"set": "test2", "id": "u35", "apr": 7.99, "terms": {"p": 1000, "f": "monthly", "seq": [[36, 31.33]]}, "note": ""}
+{"set": "test2", "id": "u38", "apr": 2.9, "terms": {"p": 27406.4, "f": "monthly", "seq": [[47, 338.42], [1, 13860.92]]}, "note": "balloon taken with 48th payment"}
+{"set": "test2", "id": "u41", "apr": 391, "terms": {"p": 300, "days": 14, "total": 345}, "note": ""}
+{"set": "test2", "id": "u44", "apr": 9.9, "terms": {"p": 1040, "f": "monthly", "seq": [[24, 47.75]]}, "note": ""}
+{"set": "test", "id": "t02", "apr": 6.1, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 193.03]]}, "note": ""}
+{"set": "test", "id": "t05", "apr": 39.9, "terms": {"p": 2000, "f": "monthly", "seq": [[24, 116.07]]}, "note": ""}
+{"set": "test", "id": "t08", "apr": 42.6, "terms": {"p": 500, "f": "monthly", "seq": [[12, 50.24]]}, "note": ""}
+{"set": "test", "id": "t11", "apr": 23.1, "terms": {"p": 2000, "f": "weekly", "seq": [[52, 42.68]]}, "note": ""}
+{"set": "test", "id": "t14", "apr": 34.1, "terms": {"p": 1000, "f": "monthly", "seq": [[12, 97.35]]}, "note": ""}
+{"set": "test", "id": "t17", "apr": 28.2, "terms": {"p": 1500, "f": "monthly", "seq": [[36, 59.72]]}, "note": ""}
+{"set": "test", "id": "t20", "apr": 91.1, "terms": {"p": 1000, "f": "monthly", "seq": [[18, 89.22]]}, "note": ""}
+{"set": "test", "id": "t23", "apr": 2.9, "terms": {"p": 48686.61, "f": "monthly", "seq": [[47, 555.0], [1, 26935.3]]}, "note": "Stated total payable is 1,000 less than the listed payments add to"}
+{"set": "test", "id": "t26", "apr": 11.5, "terms": {"p": 20000, "f": "monthly", "seq": [[119, 274.37], [1, 284.37]]}, "note": "Stated total omits the 10 option fee"}
+{"set": "test", "id": "t29", "apr": 11.7, "terms": {"p": 8798, "f": "monthly", "seq": [[48, 227.9]]}, "note": ""}
+{"set": "test", "id": "t32", "apr": 6.1, "terms": {"p": 30000, "f": "monthly", "seq": [[60, 578.59]]}, "note": ""}
+{"set": "test", "id": "t35", "apr": 3.55, "terms": {"p": 20000, "f": "monthly", "seq": [[60, 363.79]]}, "note": ""}
+{"set": "test", "id": "t38", "apr": 9.47, "terms": {"p": 1000, "f": "monthly", "seq": [[48, 25.11]]}, "note": ""}
+{"set": "test", "id": "t41", "apr": 11.0, "terms": {"p": 1000, "f": "monthly", "seq": [[48, 25.85]]}, "note": ""}
+{"set": "test", "id": "t44", "apr": 4.39, "terms": {"p": 20000, "f": "monthly", "seq": [[36, 594]]}, "note": ""}
+{"set": "test", "id": "t47", "apr": 39.8, "terms": {"p": 48820, "f": "monthly", "seq": [[12, 4998]]}, "note": "Fee and GST taken out of cash"}
+{"set": "test", "id": "t50", "apr": 5.9, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 192.15]]}, "note": ""}
+{"set": "test", "id": "t53", "apr": 39.9, "terms": {"p": 2000, "f": "monthly", "seq": [[24, 116.04]]}, "note": ""}
+{"set": "test", "id": "t56", "apr": 7.49, "terms": {"p": 1000, "f": "monthly", "seq": [[48, 24.17]]}, "note": ""}
+{"set": "test", "id": "t59", "apr": 10.75, "terms": {"p": 1000, "f": "monthly", "seq": [[72, 18.91]]}, "note": ""}
+{"set": "test", "id": "t62", "apr": 6.1, "terms": {"p": 200000, "f": "monthly", "seq": [[120, 2207.88]]}, "note": "Closing costs not stated; terms ignore them, apr guesses them"}
+{"set": "test", "id": "t65", "apr": 9.75, "terms": {"p": 1000, "f": "monthly", "seq": [[72, 18.4]]}, "note": ""}
+{"set": "test", "id": "t68", "apr": 4.62, "terms": {"p": 20000, "f": "monthly", "seq": [[60, 374.0]]}, "note": ""}
+{"set": "test", "id": "t71", "apr": 5.81, "terms": {"p": 10000, "f": "monthly", "seq": [[84, 145.17]]}, "note": ""}
+{"set": "test", "id": "t74", "apr": 5.59, "terms": {"p": 1000, "f": "monthly", "seq": [[75, 15.83]]}, "note": ""}
+{"set": "test", "id": "t77", "apr": 149.0, "terms": {"p": 500, "f": "monthly", "seq": [[6, 123.05]]}, "note": ""}
+{"set": "test", "id": "t80", "apr": 8.9, "terms": {"p": 12100, "f": "monthly", "seq": [[59, 248.58], [1, 248.5]]}, "note": ""}
+{"set": "test", "id": "t83", "apr": 23.9, "terms": {"p": 7500, "f": "monthly", "seq": [[48, 234.75]]}, "note": ""}
+{"set": "test", "id": "t86", "apr": 9.9, "terms": {"p": 6400, "f": "monthly", "seq": [[6, 0], [78, 115.67]]}, "note": "Assumed first instalment falls in month 7"}
+{"set": "test", "id": "t89", "apr": 12.75, "terms": {"p": 35000, "f": "monthly", "seq": [[120, 503.32]]}, "note": "Assumed fees added to loan, 35,000 received in full"}
+{"set": "test", "id": "t92", "apr": 337.4, "terms": {"p": 600, "f": "fortnightly", "seq": [[6, 150]]}, "note": ""}
+{"set": "test2", "id": "u03", "apr": 6.3, "terms": {"p": 13000, "f": "monthly", "seq": [[47, 306.05], [1, 316.05]]}, "note": ""}
+{"set": "test2", "id": "u06", "apr": 5.9, "terms": {"p": 15795, "f": "monthly", "seq": [[36, 225.09], [1, 9986]]}, "note": ""}
+{"set": "test2", "id": "u09", "apr": 6.9, "terms": {"p": 16230.5, "f": "monthly", "seq": [[41, 237.34], [1, 9540]]}, "note": ""}
+{"set": "test2", "id": "u12", "apr": 9.99, "terms": {"p": 3000, "f": "monthly", "seq": [[24, 138.42]]}, "note": ""}
+{"set": "test2", "id": "u15", "apr": 36.0, "terms": {"p": 1000, "f": "monthly", "seq": [[12, 100.46]]}, "note": ""}
+{"set": "test2", "id": "u18", "apr": 24.0, "terms": {"p": 10000, "f": "monthly", "seq": [[12, 945.6]]}, "note": "Processing fee deducted but amount not stated"}
+{"set": "test2", "id": "u21", "apr": 9.37, "terms": {"p": 1000, "f": "monthly", "seq": [[84, 16.28]]}, "note": ""}
+{"set": "test2", "id": "u24", "apr": 456.25, "terms": {"p": 300, "days": 14, "total": 352.5}, "note": ""}
+{"set": "test2", "id": "u27", "apr": 7.12, "terms": {"p": 1000, "f": "monthly", "seq": [[96, 13.68]]}, "note": ""}
+{"set": "test2", "id": "u30", "apr": 7.88, "terms": {"p": 1000, "f": "monthly", "seq": [[144, 10.76]]}, "note": ""}
+{"set": "test2", "id": "u33", "apr": 6.24, "terms": {"p": 1000, "f": "monthly", "seq": [[36, 30.53]]}, "note": ""}
+{"set": "test2", "id": "u36", "apr": 5.3, "terms": {"p": 15750, "f": "monthly", "seq": [[35, 235], [1, 9500]]}, "note": ""}
+{"set": "test2", "id": "u39", "apr": 15.0, "terms": {"p": 5000, "f": "monthly", "seq": [[24, 242.42]]}, "note": "Payment rounded in ad; used 5,818 total over 24"}
+{"set": "test2", "id": "u42", "apr": 90.8, "terms": {"p": 500, "days": 30, "total": 537.32}, "note": "Includes cash advance fee; card's stated APR would exclude it"}
+{"set": "test2", "id": "u45", "apr": 9.55, "terms": {"p": 1040, "f": "monthly", "seq": [[6, 0], [48, 27.17]]}, "note": "Assumed first payment falls in month 7"}
+{"set": "test", "id": "t03", "apr": 6.2, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 193.47]]}, "note": ""}
+{"set": "test", "id": "t06", "apr": 23.9, "terms": {"p": 4000, "f": "monthly", "seq": [[36, 152.06]]}, "note": ""}
+{"set": "test", "id": "t09", "apr": 21.9, "terms": {"p": 3000, "f": "monthly", "seq": [[24, 152.64]]}, "note": ""}
+{"set": "test", "id": "t12", "apr": 27.2, "terms": {"p": 1500, "f": "weekly", "seq": [[51, 32.53], [1, 32.35]]}, "note": "Last payment adjusted to match stated total."}
+{"set": "test", "id": "t15", "apr": 116.0, "terms": {"p": 1000, "f": "monthly", "seq": [[12, 123.4]]}, "note": ""}
+{"set": "test", "id": "t18", "apr": 193.6, "terms": {"p": 3000, "f": "monthly", "seq": [[36, 293.33]]}, "note": ""}
+{"set": "test", "id": "t21", "apr": 100.5, "terms": {"p": 1000, "f": "monthly", "seq": [[18, 92.12]]}, "note": ""}
+{"set": "test", "id": "t24", "apr": 2.9, "terms": {"p": 51272.26, "f": "monthly", "seq": [[47, 569.0], [1, 29135.8]]}, "note": "Stated total payable is 1,000 lower than the listed items sum."}
+{"set": "test", "id": "t27", "apr": 11.5, "terms": {"p": 18000, "f": "monthly", "seq": [[60, 390.46]]}, "note": "Stated total excludes the 10 option fee; left out."}
+{"set": "test", "id": "t30", "apr": 3.75, "terms": {"p": 20000, "f": "monthly", "seq": [[60, 365.54]]}, "note": ""}
+{"set": "test", "id": "t33", "apr": 8.95, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 205.69]]}, "note": ""}
+{"set": "test", "id": "t36", "apr": 6.16, "terms": {"p": 30000, "f": "monthly", "seq": [[120, 332.91]]}, "note": ""}
+{"set": "test", "id": "t39", "apr": 10.7, "terms": {"p": 1000, "f": "monthly", "seq": [[24, 46.47]]}, "note": ""}
+{"set": "test", "id": "t42", "apr": 2.3, "terms": {"p": 3000, "f": "monthly", "seq": [[60, 53]]}, "note": "Payment rounded to whole dollars; APR loose."}
+{"set": "test", "id": "t45", "apr": 7.27, "terms": {"p": 20000, "f": "monthly", "seq": [[36, 620]]}, "note": "Payment looks rounded."}
+{"set": "test", "id": "t48", "apr": 6.1, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 193.03]]}, "note": ""}
+{"set": "test", "id": "t51", "apr": 49.9, "terms": {"p": 2000, "f": "monthly", "seq": [[24, 123.64]]}, "note": ""}
+{"set": "test", "id": "t54", "apr": 39.9, "terms": {"p": 2000, "f": "monthly", "seq": [[24, 116.04]]}, "note": ""}
+{"set": "test", "id": "t57", "apr": 7.12, "terms": {"p": 1000, "f": "monthly", "seq": [[60, 19.86]]}, "note": ""}
+{"set": "test", "id": "t60", "apr": 5.19, "terms": {"p": 1000, "f": "monthly", "seq": [[60, 18.96]]}, "note": ""}
+{"set": "test", "id": "t63", "apr": 5.23, "terms": {"p": 1000, "f": "monthly", "seq": [[64, 17.94]]}, "note": ""}
+{"set": "test", "id": "t66", "apr": 7.5, "terms": {"p": 1000, "f": "monthly", "seq": [[36, 31.11]]}, "note": ""}
+{"set": "test", "id": "t69", "apr": 7.63, "terms": {"p": 20000, "f": "monthly", "seq": [[60, 402.0]]}, "note": ""}
+{"set": "test", "id": "t72", "apr": 4.89, "terms": {"p": 1000, "f": "monthly", "seq": [[48, 22.98]]}, "note": ""}
+{"set": "test", "id": "t75", "apr": 6.54, "terms": {"p": 1000, "f": "monthly", "seq": [[84, 14.87]]}, "note": ""}
+{"set": "test", "id": "t78", "apr": 21.4, "terms": {"p": 10000, "f": "monthly", "seq": [[36, 379]]}, "note": "Stated total 4,548 is only 12 payments; 36 payments give 13,644."}
+{"set": "test", "id": "t81", "apr": 9.9, "terms": {"p": 13495.5, "f": "monthly", "seq": [[1, 250.85], [47, 251.85], [1, 5098.0]]}, "note": "Stated total implies one unlisted payment of 250.85; placed first."}
+{"set": "test", "id": "t84", "apr": 9.9, "terms": {"p": 4275, "f": "monthly", "seq": [[59, 89.72], [1, 90.72]]}, "note": ""}
+{"set": "test", "id": "t87", "apr": 0, "terms": {"p": 4800, "f": "monthly", "seq": [[24, 200.0]]}, "note": ""}
+{"set": "test", "id": "t90", "apr": 9.95, "terms": {"p": 5000, "f": "weekly", "seq": [[208, 29.17]]}, "note": "48 months read as 208 weeks, from the stated total."}
+{"set": "test2", "id": "u01", "apr": 8.0, "terms": {"p": 5000, "f": "monthly", "seq": [[36, 156.04]]}, "note": ""}
+{"set": "test2", "id": "u04", "apr": 27.5, "terms": {"p": 400, "f": "monthly", "seq": [[11, 40], [1, 12.13]]}, "note": "12 x 40 exceeds stated interest; smaller last payment assumed."}
+{"set": "test2", "id": "u07", "apr": 3.9, "terms": {"p": 34745, "f": "monthly", "seq": [[36, 499.53], [1, 20008.95]]}, "note": ""}
+{"set": "test2", "id": "u10", "apr": 9.9, "terms": {"p": 1800, "f": "monthly", "seq": [[36, 57.64]]}, "note": ""}
+{"set": "test2", "id": "u13", "apr": 17.99, "terms": {"p": 2500, "f": "monthly", "seq": [[24, 124.8]]}, "note": ""}
+{"set": "test2", "id": "u16", "apr": 29.99, "terms": {"p": 2500, "f": "monthly", "seq": [[24, 139.77]]}, "note": ""}
+{"set": "test2", "id": "u19", "apr": 5.35, "terms": {"p": 1000, "f": "monthly", "seq": [[60, 19.03]]}, "note": ""}
+{"set": "test2", "id": "u22", "apr": 9.35, "terms": {"p": 1000, "f": "monthly", "seq": [[120, 12.86]]}, "note": ""}
+{"set": "test2", "id": "u25", "apr": 434.5, "terms": {"p": 300, "days": 14, "total": 350}, "note": ""}
+{"set": "test2", "id": "u28", "apr": 6.59, "terms": {"p": 1000, "f": "monthly", "seq": [[96, 13.43]]}, "note": ""}
+{"set": "test2", "id": "u31", "apr": 4.4, "terms": {"p": 1000, "f": "monthly", "seq": [[60, 18.6]]}, "note": ""}
+{"set": "test2", "id": "u34", "apr": 7.16, "terms": {"p": 1000, "f": "monthly", "seq": [[36, 30.95]]}, "note": ""}
+{"set": "test2", "id": "u37", "apr": 4.9, "terms": {"p": 29000, "f": "monthly", "seq": [[35, 425], [1, 17500]]}, "note": ""}
+{"set": "test2", "id": "u40", "apr": 76.4, "terms": {"p": 10000, "f": "monthly", "seq": [[3, 3766.39]]}, "note": "Service fee added to repayment, not taken from the cash."}
+{"set": "test2", "id": "u43", "apr": 36.0, "terms": {"p": 2000, "f": "monthly", "seq": [[12, 200.924]]}, "note": "2,411.09 read as total of all 12 payments."}
+{"set": "test2", "id": "u46", "apr": 0, "terms": {"p": 1500, "f": "monthly", "seq": [[6, 250.0]]}, "note": ""}
+{"set": "test3", "id": "v001", "apr": 10.9, "terms": {"p": 3000, "f": "monthly", "seq": [[24, 139.02]]}, "note": ""}
+{"set": "test3", "id": "v004", "apr": 6.9, "terms": {"p": 3000, "f": "monthly", "seq": [[36, 92.22]]}, "note": ""}
+{"set": "test3", "id": "v007", "apr": 4.9, "terms": {"p": 37447, "f": "monthly", "seq": [[48, 549], [1, 16426]]}, "note": ""}
+{"set": "test3", "id": "v010", "apr": 0, "terms": {"p": 21817.5, "days": 365, "total": 21817.5}, "note": ""}
+{"set": "test3", "id": "v013", "apr": 11.4, "terms": {"p": 40000, "f": "monthly", "seq": [[60, 434.49], [131, 442.52], [1, 537.52]]}, "note": "Fees read as added to the loan; exit fee paid with last instalment."}
+{"set": "test3", "id": "v016", "apr": 14.9, "terms": {"p": 900, "f": "monthly", "seq": [[24, 43.19]]}, "note": ""}
+{"set": "test3", "id": "v019", "apr": 30.7, "terms": {"p": 1200, "f": "monthly", "seq": [[24, 65.28]]}, "note": ""}
+{"set": "test3", "id": "v022", "apr": 12.1, "terms": {"p": 14950, "f": "monthly", "seq": [[59, 328.13], [1, 378.13]]}, "note": "328.13 from the total; opening fee could be paid with first instalment instead."}
+{"set": "test3", "id": "v025", "apr": 42.6, "terms": {"p": 600, "f": "monthly", "seq": [[12, 60.28]]}, "note": "Header says payment includes £10 savings; other reading: loan payment 50.28."}
+{"set": "test3", "id": "v028", "apr": 19.7, "terms": {"p": 1000, "f": "weekly", "seq": [[51, 21.05], [1, 20.86]]}, "note": ""}
+{"set": "test3", "id": "v031", "apr": 11.9, "terms": {"p": 6681.88, "f": "monthly", "seq": [[96, 106.03]]}, "note": ""}
+{"set": "test3", "id": "v034", "apr": 11.9, "terms": {"p": 5603.53, "f": "monthly", "seq": [[36, 184.24]]}, "note": ""}
+{"set": "test3", "id": "v037", "apr": 9.9, "terms": {"p": 13000, "f": "monthly", "seq": [[60, 273.12]]}, "note": "£250 fee read as inside instalments; could be deducted upfront (p 12750)."}
+{"set": "test3", "id": "v040", "apr": 2.9, "terms": {"p": 270000, "f": "monthly", "seq": [[419, 1016.63], [1, 1114.71]]}, "note": "Closure fee 100 added to last payment; last instalment adjusted to stated total."}
+{"set": "test3", "id": "v043", "apr": 11.9, "terms": {"p": 5000, "f": "monthly", "seq": [[60, 109.46]]}, "note": ""}
+{"set": "test3", "id": "v046", "apr": 8.3, "terms": {"p": 25000, "f": "monthly", "seq": [[60, 506.92]]}, "note": ""}
+{"set": "test3", "id": "v049", "apr": 28.3, "terms": {"p": 1500, "f": "monthly", "seq": [[6, 0], [36, 67.7]]}, "note": "First payment could fall at month 6 instead of month 7."}
+{"set": "test3", "id": "v052", "apr": 9.1, "terms": {"p": 25000, "f": "weekly", "seq": [[156, 182.28]]}, "note": "Payment rounded in ad; 182.28 taken from total 28,436 over 156 weeks."}
+{"set": "test3", "id": "v055", "apr": 8.8, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 205.16]]}, "note": ""}
+{"set": "test3", "id": "v058", "apr": 0, "terms": {"p": 27792, "f": "monthly", "seq": [[48, 579]]}, "note": ""}
+{"set": "test3", "id": "v061", "apr": 9.9, "terms": {"p": 4500, "f": "monthly", "seq": [[36, 144.11]]}, "note": "Ad's fields garbled; 144.11 fits the total, 150 does not."}
+{"set": "test3", "id": "v064", "apr": 10.6, "terms": {"p": 25500, "f": "monthly", "seq": [[3, 0], [80, 450.85]]}, "note": "Ad says 120 payments; total fits 80. First payment could be month 3."}
+{"set": "test3", "id": "v067", "apr": 0, "terms": {"p": 1000, "f": "monthly", "seq": [[11, 83.33], [1, 83.37]]}, "note": ""}
+{"set": "test3", "id": "v070", "apr": 12.7, "terms": {"p": 340053.67, "days": 365, "total": 383335.62}, "note": "Ad also says loan is 348,500, probably gross of fees."}
+{"set": "test3", "id": "v073", "apr": 48.5, "terms": {"p": 10000, "f": "monthly", "seq": [[24, 613]]}, "note": "Fee read as inside total; could be deducted from cash."}
+{"set": "test3", "id": "w001", "apr": 8.75, "terms": {"p": 1000, "f": "monthly", "seq": [[48, 24.77]]}, "note": ""}
+{"set": "test3", "id": "w004", "apr": 10.24, "terms": {"p": 1000, "f": "monthly", "seq": [[36, 32.38]]}, "note": ""}
+{"set": "test3", "id": "w007", "apr": 4.05, "terms": {"p": 1000, "f": "semimonthly", "seq": [[2, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.6], [1, 0], [1, 29.48]]}, "note": "Monthly payments, first at 45 days; written on a half-month grid."}
+{"set": "test3", "id": "w010", "apr": 7.08, "terms": {"p": 75000, "f": "monthly", "seq": [[180, 677.35]]}, "note": ""}
+{"set": "test3", "id": "w013", "apr": 7.25, "terms": {"p": 65000, "f": "monthly", "seq": [[60, 1294.76]]}, "note": ""}
+{"set": "test3", "id": "w016", "apr": 8.39, "terms": {"p": 50000, "f": "monthly", "seq": [[120, 616.99]]}, "note": "Rate and APR both shown; any fees not stated."}
+{"set": "test3", "id": "w019", "apr": 8.45, "terms": {"p": 1000, "f": "monthly", "seq": [[84, 15.81]]}, "note": ""}
+{"set": "test3", "id": "w022", "apr": 8.0, "terms": {"p": 1000, "f": "monthly", "seq": [[36, 31.34]]}, "note": ""}
+{"set": "test3", "id": "w025", "apr": 0, "terms": {"p": 1000, "f": "monthly", "seq": [[72, 13.89]]}, "note": ""}
+{"set": "test3", "id": "w028", "apr": 30.0, "terms": {"p": 1000, "f": "monthly", "seq": [[11, 97.5], [1, 97.35]]}, "note": ""}
+{"set": "test3", "id": "w031", "apr": 8.92, "terms": {"p": 5000, "f": "monthly", "seq": [[27, 25], [120, 67.67]]}, "note": ""}
+{"set": "test3", "id": "w034", "apr": 304.2, "terms": {"p": 2500, "days": 30, "total": 3125}, "note": "300 if a 30-day month is counted as one twelfth."}
+{"set": "test3", "id": "w037", "apr": 15.45, "terms": {"p": 17140, "f": "monthly", "seq": [[36, 598]]}, "note": ""}
+{"set": "test3", "id": "w040", "apr": 35.0, "terms": {"p": 5000, "f": "fortnightly", "seq": [[130, 81.65]]}, "note": ""}
+{"set": "test3", "id": "w043", "apr": 3.99, "terms": {"p": 33194, "f": "fortnightly", "seq": [[182, 209.18]]}, "note": "209.18 from stated borrowing cost; ad rounds to 209."}
+{"set": "test3", "id": "w046", "apr": 82.4, "terms": {"p": 300, "days": 62, "total": 342}, "note": ""}
+{"set": "test3", "id": "w049", "apr": 1.99, "terms": {"p": 41037.5, "f": "weekly", "seq": [[104, 402.58]]}, "note": "402.58 from stated total; ad rounds to 403."}
+{"set": "test3", "id": "w052", "apr": 9.9, "terms": {"p": 5000, "f": "monthly", "seq": [[36, 161]]}, "note": "Payment is approximate."}
+{"set": "test3", "id": "w055", "apr": 12.85, "terms": {"p": 5000, "f": "weekly", "seq": [[208, 30.77]]}, "note": ""}
+{"set": "test3", "id": "w058", "apr": 236.7, "terms": {"p": 1000, "f": "weekly", "seq": [[12, 110]]}, "note": ""}
+{"set": "test3", "id": "w061", "apr": 110.2, "terms": {"p": 2500, "f": "weekly", "seq": [[25, 125.87], [1, 130.54]]}, "note": "26 weekly payments; last one adjusted to stated total."}
+{"set": "test3", "id": "w064", "apr": 152.5, "terms": {"p": 1000, "f": "weekly", "seq": [[27, 52.86], [1, 52.78]]}, "note": "Weekly amount derived from total; establishment fee read as added, not deducted."}
+{"set": "test3", "id": "w067", "apr": 23.5, "terms": {"p": 15000, "f": "weekly", "seq": [[364, 84]]}, "note": "Unclear whether 84 includes all fees; payment rounded."}
+{"set": "test3", "id": "w070", "apr": 24.2, "terms": {"p": 10000, "f": "weekly", "seq": [[156, 90.25]]}, "note": "Fees read as financed inside instalments."}
+{"set": "test3", "id": "w073", "apr": 14.9, "terms": {"p": 10000, "f": "monthly", "seq": [[24, 484.46]]}, "note": "Fees read as financed; 484.46 from total, ad rounds to 485."}
+{"set": "test3", "id": "w076", "apr": 13.45, "terms": {"p": 47990, "f": "monthly", "seq": [[60, 1102.87]]}, "note": "Loan 48,525 seems to include 535 fees; other reading p 48525."}
+{"set": "test3", "id": "x002", "apr": 14.7, "terms": {"p": 5000, "f": "monthly", "seq": [[3, 1707.76]]}, "note": "Could be one payment of 5,123.29 at day 90."}
+{"set": "test3", "id": "x005", "apr": 21.5, "terms": {"p": 50000, "f": "monthly", "seq": [[3, 17267]]}, "note": ""}
+{"set": "test3", "id": "x008", "apr": 18.25, "terms": {"p": 50000, "days": 90, "total": 52250}, "note": ""}
+{"set": "test3", "id": "x011", "apr": 16.3, "terms": {"p": 108625, "f": "monthly", "seq": [[12, 9869]]}, "note": "Processing fee 1,800 paid upfront."}
+{"set": "test3", "id": "x014", "apr": 25.9, "terms": {"p": 1894900, "f": "monthly", "seq": [[60, 56566]]}, "note": "Instalment may include insurance."}
+{"set": "test3", "id": "x017", "apr": 14.1, "terms": {"p": 2096403, "f": "monthly", "seq": [[60, 48910]]}, "note": ""}
+{"set": "test3", "id": "x020", "apr": 2.5, "terms": {"p": 132415, "f": "monthly", "seq": [[12, 11185]]}, "note": "Processing fee 1,800 paid upfront."}
+{"set": "test3", "id": "x023", "apr": 38.2, "terms": {"p": 57800, "f": "monthly", "seq": [[24, 3480]]}, "note": "Processing fee applies but amount not given."}
+{"set": "test3", "id": "x026", "apr": 4.6, "terms": {"p": 87050, "f": "monthly", "seq": [[12, 7437.5]]}, "note": "Excise duty on the 2,200 fee not stated, left out."}
+{"set": "test3", "id": "x029", "apr": 22.7, "terms": {"p": 482300, "f": "monthly", "seq": [[35, 18582], [1, 18575]]}, "note": ""}
+{"set": "test3", "id": "x032", "apr": 29.7, "terms": {"p": 95270, "f": "monthly", "seq": [[17, 6621], [1, 6632]]}, "note": ""}
+{"set": "test3", "id": "x035", "apr": 18.9, "terms": {"p": 49000, "f": "monthly", "seq": [[12, 4513]]}, "note": ""}
+{"set": "test3", "id": "x038", "apr": 15.7, "terms": {"p": 292920, "f": "monthly", "seq": [[36, 10253]]}, "note": "Fee and GST read as taken from cash or paid day 0."}
+{"set": "test3", "id": "x041", "apr": 10.1, "terms": {"p": 100000, "f": "monthly", "seq": [[60, 2131]]}, "note": "Upfront rental or residual, if any, not mentioned."}
+{"set": "test3", "id": "x044", "apr": 33.2, "terms": {"p": 10000, "days": 120, "total": 11091.78}, "note": ""}
+{"set": "test3", "id": "x047", "apr": 29.2, "terms": {"p": 60000, "days": 91, "total": 64368}, "note": ""}
+{"set": "test3", "id": "x050", "apr": 31.9, "terms": {"p": 10000, "days": 120, "total": 11050}, "note": ""}
+{"set": "test3", "id": "x053", "apr": 143.7, "terms": {"p": 101400, "f": "daily", "seq": [[546, 452]]}, "note": "Could be read as 78 weekly payments of 3,164."}
+{"set": "test3", "id": "x056", "apr": 148.5, "terms": {"p": 2000, "days": 75, "total": 2610.42}, "note": ""}
+{"set": "test3", "id": "x059", "apr": 29.8, "terms": {"p": 20000, "f": "monthly", "seq": [[3, 7000.67]]}, "note": "Ad also gives total 21,011.11; could be a single payment at day 91."}
+{"set": "test3", "id": "x062", "apr": 55.6, "terms": {"p": 107100, "f": "monthly", "seq": [[12, 11834]]}, "note": ""}
+{"set": "test3", "id": "v002", "apr": 8.0, "terms": {"p": 15000, "f": "monthly", "seq": [[60, 302]]}, "note": ""}
+{"set": "test3", "id": "v005", "apr": 15.4, "terms": {"p": 4000, "f": "monthly", "seq": [[36, 137.51]]}, "note": ""}
+{"set": "test3", "id": "v008", "apr": 4.9, "terms": {"p": 38794, "f": "monthly", "seq": [[48, 599], [1, 15414]]}, "note": ""}
+{"set": "test3", "id": "v011", "apr": 21.9, "terms": {"p": 45000, "f": "monthly", "seq": [[120, 867.49]]}, "note": "Fees read as added to loan; other reading: deducted from the 45,000"}
+{"set": "test3", "id": "v014", "apr": 279, "terms": {"p": 470, "f": "monthly", "seq": [[12, 74.95]]}, "note": "Timing of 30 admin fee unstated; read as paid or deducted up front"}
+{"set": "test3", "id": "v017", "apr": 0, "terms": {"p": 1750, "f": "monthly", "seq": [[10, 175]]}, "note": "Deposit hidden; figures imply none"}
+{"set": "test3", "id": "v020", "apr": 15.5, "terms": {"p": 167000, "f": "monthly", "seq": [[11, 0], [1, 192861.6]]}, "note": "Redemption fee 100 added to final payment; fees read as added to loan"}
+{"set": "test3", "id": "v023", "apr": 18.5, "terms": {"p": 8000, "f": "monthly", "seq": [[60, 199.23]]}, "note": "199 looks rounded; 199.23 comes from the 11,954 total"}
+{"set": "test3", "id": "v026", "apr": 19.6, "terms": {"p": 100, "f": "weekly", "seq": [[51, 2.11], [1, 1.81]]}, "note": "52 x 2.11 exceeds stated total; last payment reduced to match 109.42"}
+{"set": "test3", "id": "v029", "apr": 19.7, "terms": {"p": 3000, "f": "weekly", "seq": [[52, 63.14]]}, "note": "Stated total 1,283.27 is a typo for 3,283.27"}
+{"set": "test3", "id": "v032", "apr": 11.9, "terms": {"p": 24766.85, "f": "monthly", "seq": [[96, 393.02]]}, "note": "Stated total is 54 higher than payments plus deposit; likely swapped digits"}
+{"set": "test3", "id": "v035", "apr": 9.9, "terms": {"p": 5000, "f": "monthly", "seq": [[6, 0], [120, 67.22]]}, "note": "First payment could be month 6 (5 empty); or settle early with 29 fee"}
+{"set": "test3", "id": "v038", "apr": 4.9, "terms": {"p": 19950, "f": "monthly", "seq": [[120, 209.7]]}, "note": "50 processing fee read as paid up front"}
+{"set": "test3", "id": "v041", "apr": 5.0, "terms": {"p": 10000, "f": "monthly", "seq": [[96, 126.11]]}, "note": "Includes 0.70 monthly postal fee; without it payments are 125.41"}
+{"set": "test3", "id": "v044", "apr": 9.7, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 209.02]]}, "note": ""}
+{"set": "test3", "id": "v047", "apr": 19.9, "terms": {"p": 990, "f": "monthly", "seq": [[12, 0], [36, 42.45]]}, "note": "First payment could be month 12 (11 empty); or settle early with 29 fee"}
+{"set": "test3", "id": "v050", "apr": 8.9, "terms": {"p": 7817.4, "f": "monthly", "seq": [[36, 135], [1, 4610]]}, "note": ""}
+{"set": "test3", "id": "v053", "apr": 8.2, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 202.28]]}, "note": ""}
+{"set": "test3", "id": "v056", "apr": 0, "terms": {"p": 27620, "f": "monthly", "seq": [[23, 249], [1, 21893]]}, "note": "Final 21,644 may fall in month 25 instead of 24"}
+{"set": "test3", "id": "v059", "apr": 11.9, "terms": {"p": 10000, "f": "monthly", "seq": [[59, 218.83], [1, 228.83]]}, "note": ""}
+{"set": "test3", "id": "v062", "apr": 0, "terms": {"p": 900, "f": "monthly", "seq": [[10, 90]]}, "note": ""}
+{"set": "test3", "id": "v065", "apr": 11.9, "terms": {"p": 2000, "f": "monthly", "seq": [[60, 43.78]]}, "note": ""}
+{"set": "test3", "id": "v068", "apr": 24.9, "terms": {"p": 1000, "f": "monthly", "seq": [[24, 52.09]]}, "note": ""}
+{"set": "test3", "id": "v071", "apr": 14.8, "terms": {"p": 300000, "f": "monthly", "seq": [[5, 0], [1, 321375]]}, "note": "Other reading: 7,500 fees paid up front, 313,875 repaid"}
+{"set": "test3", "id": "v074", "apr": 11.3, "terms": {"p": 7000, "f": "monthly", "seq": [[60, 151.34]]}, "note": ""}
+{"set": "test3", "id": "w002", "apr": 7.37, "terms": {"p": 1000, "f": "monthly", "seq": [[120, 11.8]]}, "note": ""}
+{"set": "test3", "id": "w005", "apr": 10.99, "terms": {"p": 1000, "f": "monthly", "seq": [[48, 25.84]]}, "note": ""}
+{"set": "test3", "id": "w008", "apr": 11.5, "terms": {"p": 1000, "f": "monthly", "seq": [[60, 21.99]]}, "note": ""}
+{"set": "test3", "id": "w011", "apr": 8.5, "terms": {"p": 20000, "f": "monthly", "seq": [[180, 197]]}, "note": ""}
+{"set": "test3", "id": "w014", "apr": 7.75, "terms": {"p": 65000, "f": "monthly", "seq": [[84, 1005.03]]}, "note": ""}
+{"set": "test3", "id": "w017", "apr": 5.49, "terms": {"p": 20000, "f": "monthly", "seq": [[65, 356.36]]}, "note": ""}
+{"set": "test3", "id": "w020", "apr": 8.66, "terms": {"p": 1000, "f": "monthly", "seq": [[144, 11.19]]}, "note": ""}
+{"set": "test3", "id": "w023", "apr": 12.2, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 223.45]]}, "note": ""}
+{"set": "test3", "id": "w026", "apr": 61.3, "terms": {"p": 73125, "f": "weekly", "seq": [[52, 1889.42]]}, "note": ""}
+{"set": "test3", "id": "w029", "apr": 613.5, "terms": {"p": 500, "days": 14, "total": 617.65}, "note": ""}
+{"set": "test3", "id": "w032", "apr": 521.4, "terms": {"p": 100, "days": 14, "total": 120}, "note": ""}
+{"set": "test3", "id": "w035", "apr": 180, "terms": {"p": 5000, "f": "monthly", "seq": [[5, 750], [1, 5750]]}, "note": ""}
+{"set": "test3", "id": "w038", "apr": 18.4, "terms": {"p": 15761, "f": "monthly", "seq": [[36, 573]]}, "note": ""}
+{"set": "test3", "id": "w041", "apr": 23.25, "terms": {"p": 40000, "f": "monthly", "seq": [[120, 861]]}, "note": ""}
+{"set": "test3", "id": "w044", "apr": 365, "terms": {"p": 300, "days": 14, "total": 342}, "note": ""}
+{"set": "test3", "id": "w047", "apr": 30.9, "terms": {"p": 1000, "f": "fortnightly", "seq": [[4, 257.48]]}, "note": ""}
+{"set": "test3", "id": "w050", "apr": 1.2, "terms": {"p": 32059.03, "f": "weekly", "seq": [[103, 314.97]]}, "note": "First payment on day 0 netted; other reading: 32,374 and 104 payments; security deposit ignored"}
+{"set": "test3", "id": "w053", "apr": 34.2, "terms": {"p": 5000, "f": "monthly", "seq": [[24, 290.54]]}, "note": "291 looks rounded; 290.54 comes from the 6,973 total"}
+{"set": "test3", "id": "w056", "apr": 71.2, "terms": {"p": 3000, "f": "weekly", "seq": [[52, 81.01]]}, "note": ""}
+{"set": "test3", "id": "w059", "apr": 101.5, "terms": {"p": 2500, "f": "fortnightly", "seq": [[13, 248.84]]}, "note": ""}
+{"set": "test3", "id": "w062", "apr": 142.6, "terms": {"p": 1000, "f": "weekly", "seq": [[30, 49.33]]}, "note": ""}
+{"set": "test3", "id": "w065", "apr": 104, "terms": {"p": 2500, "f": "weekly", "seq": [[28, 117.46]]}, "note": "Payment from 3,289 total; listed fees would sum to 3,294.74"}
+{"set": "test3", "id": "w068", "apr": 11.2, "terms": {"p": 10000, "f": "weekly", "seq": [[208, 59.73]]}, "note": ""}
+{"set": "test3", "id": "w071", "apr": 15.0, "terms": {"p": 10000, "f": "weekly", "seq": [[156, 79.73]]}, "note": "Fees read as already inside the weekly payment"}
+{"set": "test3", "id": "w074", "apr": 13.2, "terms": {"p": 15000, "f": "monthly", "seq": [[48, 404]]}, "note": "Weekly option 93 also given; unspecified ongoing fees excluded"}
+{"set": "test3", "id": "w077", "apr": 13.9, "terms": {"p": 24990, "f": "monthly", "seq": [[60, 580.13]]}, "note": "535 financed fees treated as cost; other reading p 25,525; 581 is rounded"}
+{"set": "test3", "id": "x003", "apr": 10.95, "terms": {"p": 5000, "days": 90, "total": 5135}, "note": ""}
+{"set": "test3", "id": "x006", "apr": 90, "terms": {"p": 10000, "days": 90, "total": 12219.18}, "note": ""}
+{"set": "test3", "id": "x009", "apr": 20.0, "terms": {"p": 2096403, "f": "monthly", "seq": [[84, 46553]]}, "note": ""}
+{"set": "test3", "id": "x012", "apr": 12.1, "terms": {"p": 108625, "f": "monthly", "seq": [[24, 5116]]}, "note": "Processing fee 1,800 deducted up front; without it p is 110,425"}
+{"set": "test3", "id": "x015", "apr": 26.2, "terms": {"p": 1616200, "f": "monthly", "seq": [[60, 48603]]}, "note": "Processing fee deducted; first-year insurance left out"}
+{"set": "test3", "id": "x018", "apr": 14.1, "terms": {"p": 2216536, "f": "monthly", "seq": [[60, 51713]]}, "note": ""}
+{"set": "test3", "id": "x021", "apr": 38.7, "terms": {"p": 88000, "f": "monthly", "seq": [[12, 8962]]}, "note": "Processing fee amount not given, so left out"}
+{"set": "test3", "id": "x024", "apr": 18.5, "terms": {"p": 2122220, "f": "monthly", "seq": [[60, 54475]]}, "note": "Insurance left out; other reading adds it to instalments and upfront costs"}
+{"set": "test3", "id": "x027", "apr": 2.4, "terms": {"p": 87050, "f": "monthly", "seq": [[24, 3718.75]]}, "note": "Fee 2,200 deducted; excise duty on it not quantified"}
+{"set": "test3", "id": "x030", "apr": 20.9, "terms": {"p": 117625, "f": "monthly", "seq": [[24, 6037]]}, "note": "24 x EMI is 144,888, not 145,912; other reading 6,079.67 a month"}
+{"set": "test3", "id": "x033", "apr": 32.5, "terms": {"p": 22500, "f": "monthly", "seq": [[12, 2221]]}, "note": "Both fees read as paid up front"}
+{"set": "test3", "id": "x036", "apr": 36, "terms": {"p": 5000, "days": 90, "total": 5443.8}, "note": "Processing fees extra, amount not given"}
+{"set": "test3", "id": "x039", "apr": 16.9, "terms": {"p": 50000, "f": "monthly", "seq": [[24, 2470]]}, "note": ""}
+{"set": "test3", "id": "x042", "apr": 3.66, "terms": {"p": 10000, "days": 62, "total": 10062.19}, "note": ""}
+{"set": "test3", "id": "x045", "apr": 53.8, "terms": {"p": 3000, "f": "monthly", "seq": [[1, 1093], [2, 1090]]}, "note": "Stated total 3,237 is a typo for 3,273"}
+{"set": "test3", "id": "x048", "apr": 18.1, "terms": {"p": 5000, "days": 121, "total": 5300}, "note": ""}
+{"set": "test3", "id": "x051", "apr": 215.4, "terms": {"p": 1000, "days": 61, "total": 1360}, "note": ""}
+{"set": "test3", "id": "x054", "apr": 21.6, "terms": {"p": 100000, "f": "monthly", "seq": [[24, 5167]]}, "note": ""}
+{"set": "test3", "id": "x057", "apr": 123.2, "terms": {"p": 3000, "days": 89, "total": 3901.55}, "note": ""}
+{"set": "test3", "id": "x060", "apr": 40.0, "terms": {"p": 5000, "f": "monthly", "seq": [[6, 933.33]]}, "note": ""}
+{"set": "test3", "id": "v003", "apr": 7.5, "terms": {"p": 20000, "f": "monthly", "seq": [[60, 398.1]]}, "note": ""}
+{"set": "test3", "id": "v006", "apr": 9.9, "terms": {"p": 58335.12, "f": "monthly", "seq": [[47, 799], [1, 39473]]}, "note": ""}
+{"set": "test3", "id": "v009", "apr": 5.9, "terms": {"p": 32785, "f": "monthly", "seq": [[48, 418.89], [1, 18779]]}, "note": ""}
+{"set": "test3", "id": "v012", "apr": 14.1, "terms": {"p": 25000, "f": "monthly", "seq": [[120, 377.02]]}, "note": "Fees read as added to the loan; borrower receives 25,000."}
+{"set": "test3", "id": "v015", "apr": 1067, "terms": {"p": 300, "f": "monthly", "seq": [[6, 96.39]]}, "note": ""}
+{"set": "test3", "id": "v018", "apr": 12.9, "terms": {"p": 500, "f": "monthly", "seq": [[48, 13.21]]}, "note": "Total 637.08 looks a typo for 634.08; deposit read as zero."}
+{"set": "test3", "id": "v021", "apr": 9.9, "terms": {"p": 1799.1, "f": "monthly", "seq": [[60, 37.77]]}, "note": ""}
+{"set": "test3", "id": "v024", "apr": 12.6, "terms": {"p": 15000, "f": "monthly", "seq": [[59, 333.11], [1, 334.11]]}, "note": ""}
+{"set": "test3", "id": "v027", "apr": 19.7, "terms": {"p": 500, "f": "weekly", "seq": [[51, 10.53], [1, 10.15]]}, "note": ""}
+{"set": "test3", "id": "v030", "apr": 5.1, "terms": {"p": 15000, "f": "weekly", "seq": [[259, 65.13], [1, 64.82]]}, "note": "260 weekly payments inferred; 261 is possible."}
+{"set": "test3", "id": "v033", "apr": 11.9, "terms": {"p": 2746.91, "f": "monthly", "seq": [[36, 90.32]]}, "note": ""}
+{"set": "test3", "id": "v036", "apr": 9.9, "terms": {"p": 10000, "f": "monthly", "seq": [[12, 0], [120, 140.95]]}, "note": "Deferral stated as both 6 and 12 months; 132-month duration supports 12."}
+{"set": "test3", "id": "v039", "apr": 6.7, "terms": {"p": 15000, "f": "monthly", "seq": [[83, 222.74], [1, 222.92]]}, "note": ""}
+{"set": "test3", "id": "v042", "apr": 4.0, "terms": {"p": 10000, "f": "monthly", "seq": [[96, 121.43]]}, "note": "0.70 monthly statement fee included; without it payment is 120.73."}
+{"set": "test3", "id": "v045", "apr": 8.4, "terms": {"p": 15000, "f": "monthly", "seq": [[60, 304.82]]}, "note": ""}
+{"set": "test3", "id": "v048", "apr": 14.9, "terms": {"p": 990, "f": "monthly", "seq": [[12, 88.88]]}, "note": "Ad says 36 repayments, but total and title fit 12."}
+{"set": "test3", "id": "v051", "apr": 443, "terms": {"p": 1300, "f": "weekly", "seq": [[77, 46.67], [1, 46.41]]}, "note": ""}
+{"set": "test3", "id": "v054", "apr": 14.3, "terms": {"p": 5000, "f": "monthly", "seq": [[60, 114.79]]}, "note": ""}
+{"set": "test3", "id": "v057", "apr": 0.9, "terms": {"p": 27596, "f": "monthly", "seq": [[35, 239], [1, 19884]]}, "note": "Acceptance fee taken day 0; final payment could fall in month 37."}
+{"set": "test3", "id": "v060", "apr": 17.8, "terms": {"p": 6000, "f": "monthly", "seq": [[48, 171.56]]}, "note": "6,000 read as net of deposit; total confirms it."}
+{"set": "test3", "id": "v063", "apr": 14.9, "terms": {"p": 900, "f": "monthly", "seq": [[24, 43.2]]}, "note": ""}
+{"set": "test3", "id": "v066", "apr": 10.9, "terms": {"p": 4000, "f": "monthly", "seq": [[60, 85.77]]}, "note": ""}
+{"set": "test3", "id": "v069", "apr": 29.9, "terms": {"p": 1000, "f": "monthly", "seq": [[6, 0], [18, 77.39]]}, "note": "First payment read as month 7; month 6 possible."}
+{"set": "test3", "id": "v072", "apr": 48, "terms": {"p": 10000, "f": "monthly", "seq": [[11, 1025], [1, 1015]]}, "note": "Payment looks rounded; last payment set to match the total."}
+{"set": "test3", "id": "v075", "apr": 8.6, "terms": {"p": 13000, "f": "monthly", "seq": [[60, 265.33]]}, "note": ""}
+{"set": "test3", "id": "w003", "apr": 7.5, "terms": {"p": 1000, "f": "monthly", "seq": [[180, 9.27]]}, "note": ""}
+{"set": "test3", "id": "w006", "apr": 8.98, "terms": {"p": 1000, "f": "semimonthly", "seq": [[2, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.85], [1, 0], [1, 45.71]]}, "note": "Monthly payments, first after 45 days, written on a half-month grid."}
+{"set": "test3", "id": "w009", "apr": 6.69, "terms": {"p": 30000, "f": "monthly", "seq": [[120, 343.53]]}, "note": ""}
+{"set": "test3", "id": "w012", "apr": 8.24, "terms": {"p": 50000, "f": "monthly", "seq": [[180, 484.76]]}, "note": ""}
+{"set": "test3", "id": "w015", "apr": 7.39, "terms": {"p": 50000, "f": "monthly", "seq": [[60, 999.29]]}, "note": ""}
+{"set": "test3", "id": "w018", "apr": 7.24, "terms": {"p": 100000, "f": "monthly", "seq": [[180, 912.33]]}, "note": ""}
+{"set": "test3", "id": "w021", "apr": 3.02, "terms": {"p": 10000, "f": "monthly", "seq": [[36, 290.9]]}, "note": ""}
+{"set": "test3", "id": "w024", "apr": 14.02, "terms": {"p": 10000, "f": "monthly", "seq": [[36, 341.89]]}, "note": ""}
+{"set": "test3", "id": "w027", "apr": 52.6, "terms": {"p": 50000, "f": "monthly", "seq": [[12, 5446.78]]}, "note": ""}
+{"set": "test3", "id": "w030", "apr": 8.99, "terms": {"p": 1000, "f": "monthly", "seq": [[120, 12.66]]}, "note": ""}
+{"set": "test3", "id": "w033", "apr": 456.25, "terms": {"p": 200, "days": 14, "total": 235}, "note": ""}
+{"set": "test3", "id": "w036", "apr": 19.7, "terms": {"p": 9714, "f": "monthly", "seq": [[24, 493]]}, "note": ""}
+{"set": "test3", "id": "w039", "apr": 10.75, "terms": {"p": 10000, "f": "monthly", "seq": [[60, 216.18]]}, "note": ""}
+{"set": "test3", "id": "w042", "apr": 3.99, "terms": {"p": 32944, "f": "fortnightly", "seq": [[182, 207.6]]}, "note": "208 looks rounded; 207.60 matches stated borrowing cost."}
+{"set": "test3", "id": "w045", "apr": 32.0, "terms": {"p": 500, "days": 90, "total": 539.45}, "note": ""}
+{"set": "test3", "id": "w048", "apr": 25.0, "terms": {"p": 5000, "f": "monthly", "seq": [[24, 266.83]]}, "note": ""}
+{"set": "test3", "id": "w051", "apr": 1.0, "terms": {"p": 1675, "f": "weekly", "seq": [[104, 16.27]]}, "note": ""}
+{"set": "test3", "id": "w054", "apr": 9.96, "terms": {"p": 5000, "f": "weekly", "seq": [[207, 29.17], [1, 28.29]]}, "note": ""}
+{"set": "test3", "id": "w057", "apr": 40.0, "terms": {"p": 5000, "f": "monthly", "seq": [[36, 240.56]]}, "note": ""}
+{"set": "test3", "id": "w060", "apr": 190, "terms": {"p": 1000, "f": "weekly", "seq": [[17, 80.01]]}, "note": "17 weekly payments inferred from the total; fees read as added."}
+{"set": "test3", "id": "w063", "apr": 65.2, "terms": {"p": 2500, "f": "fortnightly", "seq": [[52, 86.58]]}, "note": "Ad also says 104 weekly; 43.29 weekly gives the same total."}
+{"set": "test3", "id": "w066", "apr": 22.5, "terms": {"p": 15000, "f": "weekly", "seq": [[364, 82]]}, "note": "Comparison rate may include fees not shown in the 82."}
+{"set": "test3", "id": "w069", "apr": 14.28, "terms": {"p": 10000, "f": "weekly", "seq": [[156, 78.9]]}, "note": ""}
+{"set": "test3", "id": "w072", "apr": 17.1, "terms": {"p": 10000, "f": "weekly", "seq": [[156, 82.01]]}, "note": "Fees read as already inside the weekly payment."}
+{"set": "test3", "id": "w075", "apr": 102.8, "terms": {"p": 1500, "f": "weekly", "seq": [[51, 46.43], [1, 45.91]]}, "note": "Instalments may include repayment-waiver cost that the APR leaves out."}
+{"set": "test3", "id": "x001", "apr": 30.0, "terms": {"p": 100000, "f": "monthly", "seq": [[12, 9748]]}, "note": ""}
+{"set": "test3", "id": "x004", "apr": 5.4, "terms": {"p": 10000, "f": "monthly", "seq": [[3, 3363.33]]}, "note": ""}
+{"set": "test3", "id": "x007", "apr": 17.9, "terms": {"p": 50000, "f": "monthly", "seq": [[3, 17166.7]]}, "note": ""}
+{"set": "test3", "id": "x010", "apr": 20.0, "terms": {"p": 2096403, "f": "monthly", "seq": [[12, 194199]]}, "note": ""}
+{"set": "test3", "id": "x013", "apr": 25.9, "terms": {"p": 1631700, "f": "monthly", "seq": [[60, 48709]]}, "note": "Instalment may include insurance."}
+{"set": "test3", "id": "x016", "apr": 26.1, "terms": {"p": 2116000, "f": "monthly", "seq": [[60, 63490]]}, "note": "Processing fee deducted; first-year insurance left out, could be counted too."}
+{"set": "test3", "id": "x019", "apr": 16.0, "terms": {"p": 2096403, "f": "monthly", "seq": [[60, 50980]]}, "note": ""}
+{"set": "test3", "id": "x022", "apr": 38.7, "terms": {"p": 46400, "f": "monthly", "seq": [[18, 3437]]}, "note": "Processing fee amount not given, so left out."}
+{"set": "test3", "id": "x025", "apr": 11.8, "terms": {"p": 850000, "f": "monthly", "seq": [[12, 75426]]}, "note": ""}
+{"set": "test3", "id": "x028", "apr": 76.4, "terms": {"p": 19292, "f": "monthly", "seq": [[3, 7267]]}, "note": ""}
+{"set": "test3", "id": "x031", "apr": 28.6, "terms": {"p": 191740, "f": "monthly", "seq": [[36, 8020]]}, "note": ""}
+{"set": "test3", "id": "x034", "apr": 23.7, "terms": {"p": 96460, "f": "monthly", "seq": [[36, 3767.5]]}, "note": "Ad prints net 96,450, but fee and total cost give 96,460."}
+{"set": "test3", "id": "x037", "apr": 18.1, "terms": {"p": 200000, "f": "monthly", "seq": [[24, 9990]]}, "note": "Any upfront fee is not shown."}
+{"set": "test3", "id": "x040", "apr": 16.9, "terms": {"p": 100000, "f": "monthly", "seq": [[24, 4940]]}, "note": ""}
+{"set": "test3", "id": "x043", "apr": 24.9, "terms": {"p": 4850, "days": 91, "total": 5151.2}, "note": "Interest computed on 92 days, term stated as 91."}
+{"set": "test3", "id": "x046", "apr": 29.2, "terms": {"p": 60000, "days": 91, "total": 64368}, "note": ""}
+{"set": "test3", "id": "x049", "apr": 27.6, "terms": {"p": 2000, "days": 180, "total": 2272}, "note": "Single repayment assumed; instalments possible."}
+{"set": "test3", "id": "x052", "apr": 103, "terms": {"p": 104000, "f": "monthly", "seq": [[18, 11553]]}, "note": ""}
+{"set": "test3", "id": "x055", "apr": 23.73, "terms": {"p": 6000, "days": 91, "total": 6354.9}, "note": ""}
+{"set": "test3", "id": "x058", "apr": 58.2, "terms": {"p": 10000, "f": "monthly", "seq": [[24, 714.45]]}, "note": "Fees read as already inside the 714.45 instalment."}
+{"set": "test3", "id": "x061", "apr": 57.8, "terms": {"p": 100800, "f": "monthly", "seq": [[12, 11254]]}, "note": ""}
