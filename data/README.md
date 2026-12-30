@@ -21,3 +21,5 @@ The reader is frozen in the commit that adds this paragraph. Everything above is
 The third test gave 148 of 214 (commit `3e43687`, `eval/results-third-freeze.json`). The version before it gets 135 on the same ads. The misses were then studied and fixed, so those 214 ads are practice material now.
 
 The reader is frozen again in the commit that adds this paragraph. The fourth test follows the same four rules, on websites that aren't in any earlier set. Its result is the one to quote for the version in this repo, whatever it is, and `src/` doesn't change after it.
+
+Settled before the fourth test was scored: 227 ads were collected (two repeats already dropped). The two readings agreed on 215. Of the other 12, three contradict themselves or need a guess and three need a percentage that the test hides, so those six are in `not-scored.jsonl` with the reason. For the other six the first reading was kept, because the lender's own published rate or wording supports it. That leaves 221.
