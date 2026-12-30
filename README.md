@@ -35,7 +35,7 @@ npm run read -- "Loan Rs 20,000. Service charges Rs 3,000 deducted. Repay Rs 23,
 
 "Right" means within 0.5 percentage points of the rate worked out from the ad's own terms, or within 2% of the figure for very high rates. That rule was in the first frozen commit. The keyword and Asli Rate ranges resample whole websites, because ads from one site look alike.
 
-**The chatbot is better at reading.** We say so because it's the first thing a judge should ask. It needs a big model on someone's server, and the borrower has to send it the offer. The whole Asli Rate page is a 150 KB download that answers in about 12 thousandths of a second, works offline, gives the same answer every time, and shows which number it took for what, so a person can fix it with a press. Its real weakness against the chatbot is unusual layouts. Two cautions: the answer key was also written by Claude, so the two may share mistakes, and this was one careful run, not an average.
+**The chatbot is better at reading.** We say so because it's the first thing a judge should ask. It needs a big model on someone's server, and the borrower has to send it the offer. The whole Asli Rate page is a 150 KB download that answers in about 12 thousandths of a second, works offline once the page is open, gives the same answer every time, and shows which number it took for what, so a person can fix it with a press. Its real weakness against the chatbot is unusual layouts. Two cautions: the answer key was also written by Claude, so the two may share mistakes, and this was one careful run, not an average.
 
 ### Four rounds, each on new ads
 The reader was frozen in a commit before each set of ads was collected. After a test, its misses were studied and those ads became practice material.
