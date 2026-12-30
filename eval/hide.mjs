@@ -1,4 +1,4 @@
-export const NOMINAL_COUNTRIES = new Set(['US', 'IN', 'PK', 'CA', 'AU', 'NZ', 'ZA', 'KE', 'PH', 'NG']);
+export const NOMINAL_COUNTRIES = new Set(['US', 'IN', 'PK', 'CA', 'AU', 'NZ', 'ZA', 'KE', 'PH', 'NG', 'LK', 'BD']);
 const P = String.raw`\d[\d.,]*\s?(?:%|percent|per cent)`;
 export const hidePercent = s => s.replace(new RegExp(P, 'gi'), '[hidden]');
 // Hides a percentage when "APR", "annual percentage rate" or "comparison rate" is the nearest label.

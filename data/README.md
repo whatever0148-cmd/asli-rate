@@ -8,3 +8,11 @@ Up to four examples were taken from each page, in page order. Kept out: examples
 
 Each line: `src` (page), `c` (country), `text` (the offer), `apr` (what the lender publishes, or null), `g` (the terms read from the ad outside the app, used as the answer key: `p` money received, `n` payments, `f` how often, `pay` each payment, `last` a different last payment, or `total` and `days` for a single repayment). `needsPct` marks offers that can't be worked out once percentages are hidden.
 Table rows from web pages are written as "heading: value | heading: value".
+- `practice.jsonl`: 140 invented offers written by an AI assistant that never saw the reader, used to find weak spots before the third freeze. Not a test.
+
+## The third test, written down before it was collected
+The reader is frozen in the commit that adds this paragraph. Everything above is now practice material.
+1. Three AI assistants that haven't seen the reader's code collect loan examples from websites that aren't in `dev`, `test` or `test2`: one for the UK, Ireland and the eurozone, one for the US, Canada, Australia and New Zealand, one for South Asia, Africa and Southeast Asia. At most 4 per website, in page order, copied as printed.
+2. Each example must state enough for a careful person to work out one rate. An example that doesn't is kept in a separate list and isn't scored.
+3. A second assistant reads the terms again without seeing the first one's answer. Where the two disagree, the ad is read a third time from its source before any score is looked at.
+4. Same rule for "right" as before: within 0.5 points, or 2% of very high rates, with every percentage hidden. The result is reported whatever it is, and the reader isn't changed after it.

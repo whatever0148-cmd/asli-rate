@@ -1,9 +1,9 @@
-// Trains the number reader on made-up offers only. Same seed, same weights. About ten seconds on a laptop.
+// Trains the number reader on made-up offers only. Same seed, same weights. About twenty seconds on a laptop.
 import { writeFileSync } from 'node:fs';
 import { makeOffer, rng } from './generate.mjs';
 import { findMentions } from '../src/mentions.mjs';
 import { features, ROLES, logProbs } from '../src/roles.mjs';
-const N = Number(process.argv[2] ?? 9000), EPOCHS = 6, L2 = 2e-6, LR = 0.25, MIN = 6;
+const N = Number(process.argv[2] ?? 16000), EPOCHS = 6, L2 = 2e-6, LR = 0.25, MIN = 6;
 const build = (n, seed) => {
   const r = rng(seed), rows = [];
   for (let i = 0; i < n; i++) {

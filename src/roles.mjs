@@ -1,7 +1,7 @@
 // Labels each number with the job it does in the offer. A softmax classifier over the words around it.
 export const ROLES = {
   money: ['PRINCIPAL', 'PAYMENT', 'LAST', 'TOTAL', 'COST', 'FEE', 'DEPOSIT', 'PRICE', 'NET', 'OTHER'],
-  percent: ['APR', 'RATE', 'MRATE', 'DRATE', 'FEEPCT', 'OTHER'],
+  percent: ['APR', 'RATE', 'MRATE', 'DRATE', 'FEEPCT', 'DEPPCT', 'OTHER'],
   time: ['TERM', 'OTHER'],
   count: ['NPAY', 'OTHER'],
 };
